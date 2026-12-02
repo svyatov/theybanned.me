@@ -16,6 +16,50 @@ fn report() -> Value {
 }
 
 #[laravel::test]
+async fn hidden_or_unknown_answers_cannot_replace_required_answers(app: Application) {
+    for (required, unexpected, value) in [
+        ("card_country", "vpn_country", json!("CA")),
+        ("reason", "refund", json!("No refund")),
+        ("appeal", "company_name", json!("Example")),
+        (
+            "document_submitted",
+            "documents",
+            json!([{"type":"Passport","issuing_country":"CA"}]),
+        ),
+        ("incident_count", "unrecognized_field", json!(1)),
+    ] {
+        let mut body = report();
+        body["answers"].as_object_mut().unwrap().remove(required);
+        body["answers"][unexpected] = value;
+        app.post("/reports").json(body).await.assert_unprocessable();
+    }
+    app.assert_database_count("ban_reports", 0).await;
+}
+
+#[laravel::test]
+async fn all_applicable_followups_are_required_together(app: Application) {
+    let mut body = report();
+    let answers = &mut body["answers"];
+    answers["company"] = json!("Another company");
+    answers["company_name"] = json!("Example");
+    answers["price"] = json!("$300+");
+    answers["refund"] = json!("No refund");
+    answers["vpn"] = json!("Yes");
+    answers["vpn_type"] = json!("A VPN I set up myself");
+    answers["vpn_country"] = json!("GE");
+    answers["document_submitted"] = json!("Yes");
+    answers["documents"] = json!([{"type":"Passport","issuing_country":"CA"}]);
+    for field in body["answers"].as_object().unwrap().keys() {
+        let mut incomplete = body.clone();
+        incomplete["answers"].as_object_mut().unwrap().remove(field);
+        app.post("/reports").json(incomplete).await.assert_unprocessable();
+    }
+    app.assert_database_count("ban_reports", 0).await;
+    app.post("/reports").json(body).await.assert_created();
+    app.assert_database_count("ban_reports", 1).await;
+}
+
+#[laravel::test]
 async fn incident_count_requires_a_positive_whole_number(app: Application) {
     let mut body = report();
     body["answers"].as_object_mut().unwrap().remove("incident_count");

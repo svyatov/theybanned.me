@@ -51,15 +51,21 @@ fn validate_answers(answers: &Value) -> Result<(), &'static str> {
         answers["action"].as_str(),
         Some("My account is suspended or closed" | "Both apply")
     );
-    let skip_refund = !matches!(answers["price"].as_str(), Some("≈ $20" | "≈ $100" | "≈ $200" | "$300+"));
-    let skip_card_country = answers["card_used"] != "Yes";
-    let expected =
-        QUESTIONS.len() - if vpn { 0 } else { 2 } - usize::from(skip_refund) - usize::from(skip_card_country)
-            + usize::from(other)
-            - usize::from(!verification)
-            - usize::from(!documents)
-            - 2 * usize::from(!suspended);
-    if fields.len() != expected {
+    let active = QUESTIONS.iter().filter(|q| match q.id.as_str() {
+        "vpn_type" | "vpn_country" => vpn,
+        "refund" => matches!(answers["price"].as_str(), Some("≈ $20" | "≈ $100" | "≈ $200" | "$300+")),
+        "card_country" => answers["card_used"] == "Yes",
+        "document_submitted" => verification,
+        "documents" => documents,
+        "reason" | "appeal" => suspended,
+        _ => true,
+    });
+    let expected: HashSet<_> = active
+        .clone()
+        .map(|q| q.id.as_str())
+        .chain(other.then_some("company_name"))
+        .collect();
+    if expected != fields.keys().map(String::as_str).collect() {
         return Err("Unexpected or missing answers");
     }
     if other
@@ -69,16 +75,7 @@ fn validate_answers(answers: &Value) -> Result<(), &'static str> {
     {
         return Err("Enter a company name of up to 120 characters");
     }
-    for q in QUESTIONS.iter() {
-        if (!vpn && matches!(q.id.as_str(), "vpn_type" | "vpn_country"))
-            || (skip_refund && q.id == "refund")
-            || (skip_card_country && q.id == "card_country")
-            || (!verification && q.id == "document_submitted")
-            || (!documents && q.id == "documents")
-            || (!suspended && matches!(q.id.as_str(), "reason" | "appeal"))
-        {
-            continue;
-        }
+    for q in active {
         let value = &answers[&q.id];
         let text = value.as_str().unwrap_or("");
         let valid = match q.id.as_str() {
