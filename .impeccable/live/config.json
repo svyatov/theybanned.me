@@ -1,0 +1,6 @@
+{
+  "files": ["resources/views/home.html"],
+  "insertBefore": "</body>",
+  "commentSyntax": "html",
+  "cspChecked": true
+}
