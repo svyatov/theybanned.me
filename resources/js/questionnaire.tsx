@@ -1,17 +1,26 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import questionnaire from '../questionnaire.json';
-import codes from '../country-codes.json';
+import countryData from '../countries.json';
 import '../css/questionnaire.css';
 
 type Answers = Record<string, string | string[]>;
-const questions = questionnaire.map((question) =>
-    question.choices ? { ...question, choices: Object.keys(question.choices) } : question,
-);
-const names = new Intl.DisplayNames(['en'], { type: 'region' });
-const countries = codes
-    .map((code) => ({ code, name: names.of(code) ?? code }))
+const root = document.getElementById('report')!;
+const companies: { id: number; name: string }[] = JSON.parse(root.dataset.companies!);
+const companyLabels = Object.fromEntries(companies.map(({ id, name }) => [String(id), name]));
+const questions = questionnaire.map((question) => {
+    if (question.id === 'company')
+        return {
+            ...question,
+            choices: [...companies.map(({ id }) => String(id)), 'Another company'],
+            choiceLabels: companyLabels,
+        };
+    return question.choices ? { ...question, choices: Object.keys(question.choices) } : question;
+});
+const countries = Object.entries(countryData)
+    .map(([code, { name }]) => ({ code, name }))
     .sort((a, b) => a.name.localeCompare(b.name));
+const countryNames = new Map(countries.map(({ code, name }) => [code, name]));
 const forgotten = 'I don’t remember';
 const unknown = 'I don’t know';
 const reviewSections = {
@@ -90,7 +99,7 @@ function CountryPicker({
             setOpen(false);
         }
     }
-    const summary = selected.map((code) => names.of(code)).join(', ');
+    const summary = selected.map((code) => countryNames.get(code)).join(', ');
     const placeholder = multiple ? 'Select countries or territories' : 'Select a country or territory';
     return (
         <div className="country-picker">
@@ -102,14 +111,14 @@ function CountryPicker({
                             key={code}
                             type="button"
                             className="country-tag"
-                            aria-label={'Remove ' + names.of(code)}
+                            aria-label={'Remove ' + countryNames.get(code)}
                             onMouseDown={(e) => e.preventDefault()}
                             onClick={() => {
                                 change(selected.filter((s) => s !== code));
                                 inputRef.current?.focus();
                             }}
                         >
-                            {names.of(code)} <span aria-hidden="true">×</span>
+                            {countryNames.get(code)} <span aria-hidden="true">×</span>
                         </button>
                     ))}
                 <input
@@ -223,6 +232,16 @@ function loadDraft(): Draft {
             typeof draft.editing === 'boolean'
         ) {
             delete draft.answers.citizenship;
+            if (draft.answers.company && draft.answers.company !== 'Another company') {
+                const listed = companies.find(
+                    ({ id, name }) => String(id) === draft.answers.company || name === draft.answers.company,
+                );
+                if (listed) draft.answers.company = String(listed.id);
+                else {
+                    delete draft.answers.company;
+                    draft.step = 0;
+                }
+            }
             for (const field of Object.keys(draft.answers)) {
                 if (/^document_(type|country)_\d+$/.test(field) && !field.endsWith('_1')) delete draft.answers[field];
             }
@@ -357,6 +376,7 @@ function verificationRequired(action: Answers[string]) {
 
 function submissionAnswers(answers: Answers) {
     const payload: Record<string, unknown> = { ...answers };
+    if (answers.company !== 'Another company') payload.company = Number(answers.company);
     payload.incident_count = Number(answers.incident_count);
     if (answers.document_submitted === 'Yes') {
         payload.documents = [{ type: answers.document_type_1, issuing_country: answers.document_country_1 }];
@@ -686,7 +706,7 @@ function Report() {
                 new Date(v + '-01T00:00:00Z'),
             );
         if (id === 'company' && v === 'Another company') return String(answers.company_name);
-        const label = (s: string) => (codes.includes(s) ? names.of(s) : s);
+        const label = (s: string) => countryNames.get(s) ?? s;
         return (Array.isArray(v) ? v : [v]).map(label).join(', ');
     }
     if (saved)
@@ -893,4 +913,4 @@ function Report() {
     );
 }
 
-createRoot(document.getElementById('report')!).render(<Report />);
+createRoot(root).render(<Report />);

@@ -3,7 +3,7 @@ use std::sync::LazyLock;
 
 use laravel::db;
 use laravel::prelude::*;
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 #[derive(Deserialize)]
@@ -17,8 +17,21 @@ struct Question {
 
 static QUESTIONS: LazyLock<Vec<Question>> =
     LazyLock::new(|| serde_json::from_str(include_str!("../resources/questionnaire.json")).unwrap());
-static COUNTRIES: LazyLock<HashSet<String>> =
-    LazyLock::new(|| serde_json::from_str(include_str!("../resources/country-codes.json")).unwrap());
+static COUNTRIES: LazyLock<HashMap<String, serde::de::IgnoredAny>> =
+    LazyLock::new(|| serde_json::from_str(include_str!("../resources/countries.json")).unwrap());
+
+#[derive(Serialize, db::FromRow)]
+struct CompanyChoice {
+    id: i32,
+    name: String,
+}
+
+pub async fn create() -> laravel::Result<laravel::view::View> {
+    let companies = db::query!("SELECT id, name FROM companies WHERE verified_at IS NOT NULL ORDER BY id")
+        .select_as::<CompanyChoice>()
+        .await?;
+    Ok(view("questionnaire", data! { companies => companies }))
+}
 
 #[test]
 fn choice_codes_are_unique_within_each_question() {
@@ -45,11 +58,64 @@ pub async fn store(Valid(form): Valid<Submission>) -> laravel::Result<(StatusCod
     if let Err(field) = validate_answers(&form.answers) {
         return Ok((StatusCode::UNPROCESSABLE_ENTITY, field));
     }
-    save_report(&form.submission_key, &form.answers).await?;
+    if !save_report(&form.submission_key, &form.answers).await? {
+        return Ok((
+            StatusCode::UNPROCESSABLE_ENTITY,
+            "Select a listed company or enter its name",
+        ));
+    }
     Ok((StatusCode::CREATED, "Report saved"))
 }
 
-async fn save_report(key: &str, answers: &Value) -> laravel::Result<()> {
+async fn save_report(key: &str, answers: &Value) -> laravel::Result<bool> {
+    db::transaction(async |tx| {
+        // Serialize retries before a write-in can create a company for a losing submission.
+        db::query!(
+            tx,
+            "SELECT pg_advisory_xact_lock(hashtextextended({key}::text::uuid::text, 0))"
+        )
+        .select()
+        .await?;
+        if db::query!(tx, "SELECT id FROM reports WHERE submission_key = {key}::text::uuid")
+            .select_one()
+            .await?
+            .is_some()
+        {
+            return Ok(true);
+        }
+        let choice = &answers["company"];
+        let row = if choice == "Another company" {
+            let name = answers["company_name"].as_str().expect("validated company name");
+            db::query!(
+                tx,
+                "INSERT INTO companies (name) VALUES (btrim({name}))
+                ON CONFLICT (lower(btrim(name))) DO UPDATE SET name = companies.name RETURNING id"
+            )
+            .select_one()
+            .await?
+        } else {
+            let id = choice.as_i64().and_then(|n| i32::try_from(n).ok());
+            let name = choice.as_str();
+            db::query!(
+                tx,
+                "SELECT id FROM companies WHERE verified_at IS NOT NULL AND (id = {id} OR name = {name})"
+            )
+            .select_one()
+            .await?
+        };
+        let Some(row) = row else { return Ok(false) };
+        insert_report(tx, key, answers, row.try_get("id")?).await?;
+        Ok(true)
+    })
+    .await
+}
+
+async fn insert_report(
+    tx: &mut db::AnyTransaction<'_>,
+    key: &str,
+    answers: &Value,
+    company_id: i32,
+) -> laravel::Result<()> {
     let code = |question: &str, value: &Value| {
         let label = value.as_str()?;
         QUESTIONS.iter().find(|q| q.id == question)?.choices.get(label).copied()
@@ -62,7 +128,6 @@ async fn save_report(key: &str, answers: &Value) -> laravel::Result<()> {
             .map(|value| code(field, value).expect("validated choice"))
             .collect()
     };
-    let company = code("company", &answers["company"]);
     let action = code("action", &answers["action"]);
     let reason = code("reason", &answers["reason"][0]);
     let appeal = code("appeal", &answers["appeal"]);
@@ -75,7 +140,6 @@ async fn save_report(key: &str, answers: &Value) -> laravel::Result<()> {
     let document_type = code("documents", &document["type"]);
     let issuer = document["issuing_country"].as_str();
     let submitted = answers["document_submitted"].as_str().map(|s| s == "Yes");
-    let company_name = answers["company_name"].as_str();
     let month = format!("{}-01", answers["incident_month"].as_str().unwrap());
     let count = answers["incident_count"].as_i64().unwrap();
     let residence = answers["residence"].as_str();
@@ -89,12 +153,13 @@ async fn save_report(key: &str, answers: &Value) -> laravel::Result<()> {
 
     // Both child inserts read only the newly inserted parent. A retry yields zero rows.
     db::query!(
+        tx,
         "WITH report AS (
-        INSERT INTO reports (submission_key, company, company_name, action, incident_month,
+        INSERT INTO reports (submission_key, company_id, action, incident_month,
             incident_count, reason, appeal, account_age, price, refund, weekly_limit_count_4_weeks,
             residence, location, document_submitted, document_type, document_issuing_country,
             card_used, card_country, vpn, vpn_type, vpn_country)
-        VALUES ({key}::text::uuid, {company}, {company_name}, {action}, {month}::text::date,
+        VALUES ({key}::text::uuid, {company_id}, {action}, {month}::text::date,
             {count}, {reason}, {appeal}, {account_age}, {price}, {refund}, {weekly_limit},
             {residence}, {location}, {submitted}, {document_type}, {issuer},
             {card}, {card_country}, {vpn}, {vpn_type}, {vpn_country})
@@ -152,6 +217,12 @@ fn validate_answers(answers: &Value) -> Result<(), &'static str> {
         let value = &answers[&q.id];
         let text = value.as_str().unwrap_or("");
         let valid = match q.id.as_str() {
+            "company" => {
+                value.as_i64().is_some_and(|n| n > 0 && i32::try_from(n).is_ok())
+                    || value
+                        .as_str()
+                        .is_some_and(|s| !s.is_empty() && s.chars().count() <= 120)
+            }
             "documents" => value.as_array().is_some_and(|items| {
                 items.len() == 1
                     && items.iter().all(|doc| {
@@ -159,7 +230,7 @@ fn validate_answers(answers: &Value) -> Result<(), &'static str> {
                             && doc["type"].as_str().is_some_and(|s| q.choices.contains_key(s))
                             && doc["issuing_country"]
                                 .as_str()
-                                .is_some_and(|code| COUNTRIES.contains(code))
+                                .is_some_and(|code| COUNTRIES.contains_key(code))
                     })
             }),
             "access" | "purpose" => {
@@ -172,7 +243,7 @@ fn validate_answers(answers: &Value) -> Result<(), &'static str> {
                 .is_some_and(|a| a.len() == 1 && a[0].as_str().is_some_and(|s| q.choices.contains_key(s))),
             "incident_month" => month_valid(text),
             "incident_count" => value.as_u64().is_some_and(|n| (1..=9_007_199_254_740_991).contains(&n)),
-            "residence" | "location" | "card_country" | "vpn_country" => COUNTRIES.contains(text),
+            "residence" | "location" | "card_country" | "vpn_country" => COUNTRIES.contains_key(text),
             _ => q.choices.contains_key(text),
         };
         if !valid {

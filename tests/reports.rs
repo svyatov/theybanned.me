@@ -60,7 +60,7 @@ async fn all_applicable_followups_are_required_together(app: Application) {
     app.assert_database_has(
         "reports",
         json!({
-            "company": 5, "company_name": "Example", "action": 3, "reason": 2, "appeal": 1,
+            "action": 3, "reason": 2, "appeal": 1,
             "price": 5, "refund": 3, "account_age": 2, "weekly_limit_count_4_weeks": 2,
             "residence": "AM", "location": "GE", "card_country": "CA", "vpn_country": "DE",
             "vpn": true, "vpn_type": 2, "card_used": true, "document_submitted": true,
@@ -217,7 +217,7 @@ async fn repeated_submission_saves_one_report(app: Application) {
     app.assert_database_count("reports", 1).await;
     let row = laravel::db::query!(
         "SELECT incident_month::text AS month FROM reports
-        WHERE company = 2 AND vpn_country IS NULL AND document_type IS NULL AND refund IS NULL"
+        WHERE company_id = 2 AND vpn_country IS NULL AND document_type IS NULL AND refund IS NULL"
     )
     .select_one()
     .await
@@ -232,6 +232,47 @@ async fn repeated_submission_saves_one_report(app: Application) {
     app.assert_database_count("report_purposes", 1).await;
     app.assert_database_has("report_purposes", json!({"choice_code": 6}))
         .await;
+}
+
+#[laravel::test]
+async fn write_ins_share_an_id_and_become_selectable_after_verification(app: Application) -> laravel::Result<()> {
+    let mut body = report();
+    body["answers"]["company"] = json!("Another company");
+    body["answers"]["company_name"] = json!("Example Labs");
+    app.post("/reports").json(body.clone()).await.assert_created();
+    let row = laravel::db::query!("SELECT id FROM companies WHERE name = 'Example Labs' AND verified_at IS NULL")
+        .select_one()
+        .await?
+        .unwrap();
+    let id: i32 = row.try_get("id")?;
+    app.assert_database_has("reports", json!({"company_id": id})).await;
+    body["answers"]["company_name"] = json!("Unused retry");
+    app.post("/reports").json(body.clone()).await.assert_created();
+    app.assert_database_missing("companies", json!({"name": "Unused retry"}))
+        .await;
+    body["submission_key"] = json!("22222222-2222-4222-8222-222222222222");
+    body["answers"]["company_name"] = json!("  EXAMPLE LABS  ");
+    app.post("/reports").json(body.clone()).await.assert_created();
+    app.assert_database_count("companies", 5).await;
+    body["submission_key"] = json!("33333333-3333-4333-8333-333333333333");
+    body["answers"]["company"] = json!(id);
+    body["answers"].as_object_mut().unwrap().remove("company_name");
+    app.post("/reports").json(body.clone()).await.assert_unprocessable();
+    app.get("/reports/new")
+        .await
+        .assert_ok()
+        .assert_dont_see("Example Labs");
+    laravel::db::query!("UPDATE companies SET verified_at = now() WHERE id = {id}")
+        .update()
+        .await?;
+    app.get("/reports/new").await.assert_ok().assert_see("Example Labs");
+    app.post("/reports").json(body).await.assert_created();
+    let count = laravel::db::query!("SELECT count(*) AS total FROM reports WHERE company_id = {id}")
+        .select_one()
+        .await?
+        .unwrap();
+    assert_eq!(count.try_get::<i64>("total")?, 3);
+    Ok(())
 }
 
 #[laravel::test]

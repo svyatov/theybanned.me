@@ -8,7 +8,7 @@ pub fn configure() -> ApplicationBuilder {
         .with_routing(|routing, _| {
             routing
                 .routes(|route| {
-                    route.view("/reports/new", "questionnaire");
+                    route.get("/reports/new", crate::reports::create);
                     route.post("/reports", crate::reports::store);
                     route.view("/", "home");
                 })

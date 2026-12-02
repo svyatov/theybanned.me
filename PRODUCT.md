@@ -16,7 +16,9 @@ TheyBanned.Me is a research project about service bans, with an initial focus on
 
 ## Questionnaire
 
-One submission describes a suspension, a verification request, or both. Each visible question requires an answer. Residence, physical location, citizenship, payment card country, and VPN endpoint are separate fields. The approved questions and choices are in `resources/questionnaire.json`.
+One submission describes a suspension, a verification request, or both. Each visible question requires an answer. Residence, physical location, document issuing country, payment card country, and VPN endpoint are separate fields. The questions and fixed choices are in `resources/questionnaire.json`.
+
+The company question lists companies whose `verified_at` timestamp is set. Respondents can enter another company by name. A new company gets an ID immediately, and reports keep that ID when the company is verified. Country fields reference the two-letter codes in `countries`; its English names and geographic regions are seeded from `resources/countries.json`. Regions use Unicode CLDR territory containment.
 
 ## Analytics
 

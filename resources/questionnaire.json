@@ -1,14 +1,7 @@
 [
     {
         "id": "company",
-        "question": "Which company took action on your account?",
-        "choices": {
-            "Anthropic (Claude)": 1,
-            "OpenAI (ChatGPT)": 2,
-            "Google (Gemini)": 3,
-            "SpaceXSI (Grok)": 4,
-            "Another company": 5
-        }
+        "question": "Which company took action on your account?"
     },
     {
         "id": "action",
