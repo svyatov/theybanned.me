@@ -206,6 +206,72 @@ async fn multiple_company_reasons_are_rejected(app: Application) {
 }
 
 #[laravel::test]
+async fn a_failed_report_insert_rolls_back_the_ip_claim(app: Application) -> laravel::Result<()> {
+    laravel::db::query!("ALTER TABLE reports ADD CONSTRAINT simulate_save_failure CHECK (incident_count <> 1)")
+        .statement()
+        .await?;
+    let mut body = report();
+    app.post("/reports").json(body.clone()).await.assert_status(500);
+    app.assert_database_count("report_submission_limits", 0).await;
+    body["answers"]["incident_count"] = json!(2);
+    app.post("/reports").json(body).await.assert_created();
+    Ok(())
+}
+
+#[laravel::test]
+async fn simultaneous_reports_from_one_ip_save_one_report(app: Application) {
+    let mut first = report();
+    first["answers"]["company"] = json!("Another company");
+    first["answers"]["company_name"] = json!("First write-in");
+    let mut second = first.clone();
+    second["submission_key"] = json!("22222222-2222-4222-8222-222222222222");
+    second["answers"]["company_name"] = json!("Second write-in");
+    let (a, b) = tokio::join!(async { app.post("/reports").json(first).await }, async {
+        app.post("/reports").json(second).await
+    });
+    let (saved, blocked) = if a.status().as_u16() == 201 { (a, b) } else { (b, a) };
+    saved.assert_created();
+    blocked.assert_status(429);
+    let seconds: i32 = blocked.header("retry-after").unwrap().parse().unwrap();
+    assert!((86_390..=86_400).contains(&seconds));
+    app.assert_database_count("companies", 5).await;
+    app.assert_database_count("report_submission_limits", 1).await;
+    app.assert_database_count("reports", 1).await;
+}
+
+#[laravel::test]
+async fn the_ip_limit_survives_retries_and_expires_before_cleanup(app: Application) -> laravel::Result<()> {
+    let first = report();
+    let mut second = first.clone();
+    second["submission_key"] = json!("22222222-2222-4222-8222-222222222222");
+    app.post("/reports").json(first.clone()).await.assert_created();
+    app.post("/reports").json(first).await.assert_created();
+    app.post("/reports").json(second.clone()).await.assert_status(429);
+    app.get("/reports/new")
+        .await
+        .assert_ok()
+        .assert_see("24 hours")
+        .assert_dont_see("data-companies");
+    app.get("/reports/new")
+        .with_ip([192, 0, 2, 7])
+        .await
+        .assert_ok()
+        .assert_see("data-companies");
+    laravel::db::query!("UPDATE report_submission_limits SET expires_at = now() + interval '80 seconds'")
+        .update()
+        .await?;
+    app.get("/reports/new").await.assert_see("2 minutes");
+    laravel::db::query!("UPDATE report_submission_limits SET expires_at = now()")
+        .update()
+        .await?;
+    app.get("/reports/new").await.assert_see("data-companies");
+    app.post("/reports").json(second).await.assert_created();
+    app.assert_database_count("reports", 2).await;
+    app.assert_database_count("report_submission_limits", 1).await;
+    Ok(())
+}
+
+#[laravel::test]
 async fn repeated_submission_saves_one_report(app: Application) {
     let body = report();
     app.post("/reports").json(body.clone()).await.assert_created();
@@ -252,7 +318,11 @@ async fn write_ins_share_an_id_and_become_selectable_after_verification(app: App
         .await;
     body["submission_key"] = json!("22222222-2222-4222-8222-222222222222");
     body["answers"]["company_name"] = json!("  EXAMPLE LABS  ");
-    app.post("/reports").json(body.clone()).await.assert_created();
+    app.post("/reports")
+        .with_ip([192, 0, 2, 2])
+        .json(body.clone())
+        .await
+        .assert_created();
     app.assert_database_count("companies", 5).await;
     body["submission_key"] = json!("33333333-3333-4333-8333-333333333333");
     body["answers"]["company"] = json!(id);
@@ -265,8 +335,16 @@ async fn write_ins_share_an_id_and_become_selectable_after_verification(app: App
     laravel::db::query!("UPDATE companies SET verified_at = now() WHERE id = {id}")
         .update()
         .await?;
-    app.get("/reports/new").await.assert_ok().assert_see("Example Labs");
-    app.post("/reports").json(body).await.assert_created();
+    app.get("/reports/new")
+        .with_ip([192, 0, 2, 3])
+        .await
+        .assert_ok()
+        .assert_see("Example Labs");
+    app.post("/reports")
+        .with_ip([192, 0, 2, 3])
+        .json(body)
+        .await
+        .assert_created();
     let count = laravel::db::query!("SELECT count(*) AS total FROM reports WHERE company_id = {id}")
         .select_one()
         .await?

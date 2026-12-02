@@ -1,8 +1,10 @@
 use std::collections::{HashMap, HashSet};
 use std::sync::LazyLock;
 
+use crate::report_limits;
 use laravel::db;
 use laravel::prelude::*;
+use laravel::validation::ValidRequest;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
@@ -26,11 +28,24 @@ struct CompanyChoice {
     name: String,
 }
 
-pub async fn create() -> laravel::Result<laravel::view::View> {
+pub async fn create(request: Request) -> laravel::Result<laravel::view::View> {
+    let seconds = report_limits::remaining(&report_limits::token(request.ip())?).await?;
+    if seconds > 0 {
+        let (unit, size) = if seconds >= 3600 {
+            ("hour", 3600)
+        } else {
+            ("minute", 60)
+        };
+        let count = (seconds + size - 1) / size;
+        let wait = format!("{count} {unit}{}", if count == 1 { "" } else { "s" });
+        return Ok(view("questionnaire", data! { seconds => seconds, wait => wait })
+            .with_header("retry-after", seconds.to_string())
+            .with_header("cache-control", "private, no-store"));
+    }
     let companies = db::query!("SELECT id, name FROM companies WHERE verified_at IS NOT NULL ORDER BY id")
         .select_as::<CompanyChoice>()
         .await?;
-    Ok(view("questionnaire", data! { companies => companies }))
+    Ok(view("questionnaire", data! { companies => companies }).with_header("cache-control", "private, no-store"))
 }
 
 #[test]
@@ -54,11 +69,18 @@ pub struct Submission {
     answers: Value,
 }
 
-pub async fn store(Valid(form): Valid<Submission>) -> laravel::Result<(StatusCode, &'static str)> {
+pub async fn store(input: ValidRequest<Submission>) -> laravel::Result<(StatusCode, &'static str)> {
+    let (form, request) = input.into_parts();
     if let Err(field) = validate_answers(&form.answers) {
         return Ok((StatusCode::UNPROCESSABLE_ENTITY, field));
     }
-    if !save_report(&form.submission_key, &form.answers).await? {
+    if !save_report(
+        &form.submission_key,
+        &form.answers,
+        &report_limits::token(request.ip())?,
+    )
+    .await?
+    {
         return Ok((
             StatusCode::UNPROCESSABLE_ENTITY,
             "Select a listed company or enter its name",
@@ -67,7 +89,7 @@ pub async fn store(Valid(form): Valid<Submission>) -> laravel::Result<(StatusCod
     Ok((StatusCode::CREATED, "Report saved"))
 }
 
-async fn save_report(key: &str, answers: &Value) -> laravel::Result<bool> {
+async fn save_report(key: &str, answers: &Value, token: &[u8]) -> laravel::Result<bool> {
     db::transaction(async |tx| {
         // Serialize retries before a write-in can create a company for a losing submission.
         db::query!(
@@ -104,6 +126,7 @@ async fn save_report(key: &str, answers: &Value) -> laravel::Result<bool> {
             .await?
         };
         let Some(row) = row else { return Ok(false) };
+        report_limits::claim(tx, token).await?;
         insert_report(tx, key, answers, row.try_get("id")?).await?;
         Ok(true)
     })

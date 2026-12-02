@@ -1,4 +1,4 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import questionnaire from '../questionnaire.json';
 import countryData from '../countries.json';
@@ -6,7 +6,7 @@ import '../css/questionnaire.css';
 
 type Answers = Record<string, string | string[]>;
 const root = document.getElementById('report')!;
-const companies: { id: number; name: string }[] = JSON.parse(root.dataset.companies!);
+const companies: { id: number; name: string }[] = JSON.parse(root?.dataset.companies ?? '[]');
 const companyLabels = Object.fromEntries(companies.map(({ id, name }) => [String(id), name]));
 const questions = questionnaire.map((question) => {
     if (question.id === 'company')
@@ -476,6 +476,52 @@ function addressedStep(steps: typeof questions, lastReachable: number) {
     return Math.min(Math.max(0, index), lastReachable);
 }
 
+function WaitNotice({ seconds, onReady }: { seconds: number; onReady: () => void }) {
+    const [remaining, setRemaining] = useState(seconds);
+    useEffect(() => {
+        let deadline = Date.now() + seconds * 1000;
+        let timer: number;
+        let stopped = false;
+        async function tick() {
+            let left = Math.ceil((deadline - Date.now()) / 1000);
+            if (left <= 0) {
+                try {
+                    const response = await fetch('/reports/new', { cache: 'no-store' });
+                    if (stopped) return;
+                    if (!response.ok) throw new Error();
+                    left = Number(response.headers.get('Retry-After'));
+                    if (left <= 0) return onReady();
+                    deadline = Date.now() + left * 1000;
+                } catch {
+                    if (!stopped) timer = window.setTimeout(tick, 5000);
+                    return;
+                }
+            }
+            setRemaining(left);
+            const unit = left >= 3600 ? 3600 : 60;
+            const next = left === 3600 ? 1 : ((left - 1) % unit) + 1;
+            timer = window.setTimeout(tick, next * 1000);
+        }
+        void tick();
+        return () => {
+            stopped = true;
+            clearTimeout(timer);
+        };
+    }, [seconds, onReady]);
+    const unit = remaining >= 3600 ? 'hour' : 'minute';
+    const count = Math.ceil(remaining / (unit === 'hour' ? 3600 : 60));
+    return (
+        <>
+            <h1>Report limit reached</h1>
+            <p>
+                This site accepts one report per IP address every 24 hours. You can report another incident in about{' '}
+                {count} {unit}
+                {count === 1 ? '' : 's'}.
+            </p>
+        </>
+    );
+}
+
 function Report() {
     const [draft] = useState(() => {
         const restored = loadDraft();
@@ -495,6 +541,8 @@ function Report() {
     const [error, setError] = useState('');
     const [busy, setBusy] = useState(false);
     const [saved, setSaved] = useState(false);
+    const [waitSeconds, setWaitSeconds] = useState(0);
+    const resume = useCallback(() => setWaitSeconds(0), []);
     const key = draft.key;
     const historyPosition = useRef<number>(history.state?.position ?? 0);
     const pendingBack = useRef<string | null>(null);
@@ -689,6 +737,10 @@ function Report() {
                 headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
                 body: JSON.stringify({ submission_key: key, answers: submissionAnswers(answers) }),
             });
+            if (response.status === 429) {
+                setWaitSeconds(Number(response.headers.get('Retry-After')) || 1);
+                return;
+            }
             if (!response.ok) throw new Error();
             setSaved(true);
         } catch {
@@ -709,6 +761,7 @@ function Report() {
         const label = (s: string) => countryNames.get(s) ?? s;
         return (Array.isArray(v) ? v : [v]).map(label).join(', ');
     }
+    if (waitSeconds) return <WaitNotice seconds={waitSeconds} onReady={resume} />;
     if (saved)
         return (
             <>
@@ -913,4 +966,10 @@ function Report() {
     );
 }
 
-createRoot(root).render(<Report />);
+if (root) createRoot(root).render(<Report />);
+else {
+    const main = document.querySelector<HTMLElement>('[data-wait-seconds]');
+    const seconds = Number(main?.dataset.waitSeconds);
+    if (seconds > 0 && main)
+        createRoot(main).render(<WaitNotice seconds={seconds} onReady={() => location.reload()} />);
+}

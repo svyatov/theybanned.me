@@ -1,5 +1,11 @@
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
+## Report submission limits
+
+Set `REPORT_LIMIT_SECRET` to the output of `openssl rand -hex 32` and use the same value on all application instances. Changing it resets active limits. If a reverse proxy supplies client addresses, set `TRUSTED_PROXIES` to its IP addresses or CIDRs, separated by commas, and configure the proxy to overwrite incoming forwarding headers.
+
+Run `laravel migrate` before serving requests. Run `laravel schedule:run` every minute in production so the hourly task deletes expired tokens. A successful report blocks new submissions from the same public IP for 24 hours. Expired tokens stop blocking submissions even if cleanup is delayed. The application stores the keyed token and expiry separately from reports. Proxy logs and database backups have their own retention settings.
+
 ## About Laravel
 
 Laravel for Rust is a full-stack web framework built for ambitious applications. We believe building software should be a productive, rewarding experience from day one. Laravel gives you everything you need out of the box by handling the foundational pieces of modern web development, such as:
