@@ -16,7 +16,7 @@ TheyBanned.Me is a research project about service bans, with an initial focus on
 
 ## Questionnaire
 
-One submission describes one ban. The proposed questions cover the service that issued the ban, the country the person was in, their country of citizenship, and whether they used a VPN. Location and citizenship answer different research questions and must remain separate. Additional questions and which answers are required remain open.
+One submission describes a suspension, a verification request, or both. Each visible question requires an answer. Residence, physical location, citizenship, payment card country, and VPN endpoint are separate fields. The approved questions and choices are in `resources/questionnaire.json`.
 
 ## Analytics
 
@@ -30,4 +30,4 @@ The intended public output is anonymous, aggregate research. Combining several a
 
 ## Implementation Status
 
-The current homepage displays the project name. The questionnaire and charts are planned.
+The homepage links to the questionnaire. Respondents can review, edit, and submit their answers. Aggregate charts are planned.

@@ -1,0 +1,233 @@
+{
+    "schemaVersion": 2,
+    "generatedAt": "2026-12-02T20:47:22.157Z",
+    "title": "Design System: TheyBanned.Me",
+    "extensions": {
+        "colorMeta": {
+            "primary": {
+                "role": "primary",
+                "displayName": "Survey blue",
+                "canonical": "#2354af",
+                "tonalRamp": [
+                    "oklch(15% 0.035 259)",
+                    "oklch(26% 0.08 259)",
+                    "oklch(38% 0.12 259)",
+                    "oklch(50% 0.15 259)",
+                    "oklch(62% 0.13 259)",
+                    "oklch(74% 0.1 259)",
+                    "oklch(86% 0.06 259)",
+                    "oklch(95% 0.02 259)"
+                ]
+            },
+            "primary-hover": {
+                "role": "primary",
+                "displayName": "Hover blue",
+                "canonical": "#183e88",
+                "tonalRamp": [
+                    "oklch(15% 0.035 259)",
+                    "oklch(26% 0.08 259)",
+                    "oklch(38% 0.12 259)",
+                    "oklch(50% 0.15 259)",
+                    "oklch(62% 0.13 259)",
+                    "oklch(74% 0.1 259)",
+                    "oklch(86% 0.06 259)",
+                    "oklch(95% 0.02 259)"
+                ]
+            },
+            "selected-fill": {
+                "role": "primary",
+                "displayName": "Selection tint",
+                "canonical": "#f0f5ff",
+                "tonalRamp": [
+                    "oklch(15% 0.035 259)",
+                    "oklch(26% 0.08 259)",
+                    "oklch(38% 0.12 259)",
+                    "oklch(50% 0.15 259)",
+                    "oklch(62% 0.13 259)",
+                    "oklch(74% 0.1 259)",
+                    "oklch(86% 0.06 259)",
+                    "oklch(95% 0.02 259)"
+                ]
+            },
+            "paper": {
+                "role": "neutral",
+                "displayName": "White",
+                "canonical": "#ffffff",
+                "tonalRamp": [
+                    "oklch(15% 0 259)",
+                    "oklch(26% 0 259)",
+                    "oklch(38% 0 259)",
+                    "oklch(50% 0 259)",
+                    "oklch(62% 0 259)",
+                    "oklch(74% 0 259)",
+                    "oklch(86% 0 259)",
+                    "oklch(95% 0 259)"
+                ]
+            },
+            "ink": {
+                "role": "neutral",
+                "displayName": "Dark ink",
+                "canonical": "#172437",
+                "tonalRamp": [
+                    "oklch(15% 0.018 259)",
+                    "oklch(26% 0.018 259)",
+                    "oklch(38% 0.018 259)",
+                    "oklch(50% 0.018 259)",
+                    "oklch(62% 0.018 259)",
+                    "oklch(74% 0.018 259)",
+                    "oklch(86% 0.018 259)",
+                    "oklch(95% 0.018 259)"
+                ]
+            },
+            "secondary-text": {
+                "role": "neutral",
+                "displayName": "Slate text",
+                "canonical": "#405674",
+                "tonalRamp": [
+                    "oklch(15% 0.018 259)",
+                    "oklch(26% 0.018 259)",
+                    "oklch(38% 0.018 259)",
+                    "oklch(50% 0.018 259)",
+                    "oklch(62% 0.018 259)",
+                    "oklch(74% 0.018 259)",
+                    "oklch(86% 0.018 259)",
+                    "oklch(95% 0.018 259)"
+                ]
+            },
+            "choice-border": {
+                "role": "neutral",
+                "displayName": "Answer outline",
+                "canonical": "#bfcbda",
+                "tonalRamp": [
+                    "oklch(15% 0.018 259)",
+                    "oklch(26% 0.018 259)",
+                    "oklch(38% 0.018 259)",
+                    "oklch(50% 0.018 259)",
+                    "oklch(62% 0.018 259)",
+                    "oklch(74% 0.018 259)",
+                    "oklch(86% 0.018 259)",
+                    "oklch(95% 0.018 259)"
+                ]
+            },
+            "focus": {
+                "role": "focus",
+                "displayName": "Focus blue",
+                "canonical": "#3268cc",
+                "tonalRamp": [
+                    "oklch(15% 0.035 259)",
+                    "oklch(26% 0.08 259)",
+                    "oklch(38% 0.12 259)",
+                    "oklch(50% 0.15 259)",
+                    "oklch(62% 0.13 259)",
+                    "oklch(74% 0.1 259)",
+                    "oklch(86% 0.06 259)",
+                    "oklch(95% 0.02 259)"
+                ]
+            },
+            "error": {
+                "role": "error",
+                "displayName": "Alert red",
+                "canonical": "#9d202f",
+                "tonalRamp": [
+                    "oklch(15% 0.035 19)",
+                    "oklch(26% 0.08 19)",
+                    "oklch(38% 0.12 19)",
+                    "oklch(50% 0.15 19)",
+                    "oklch(62% 0.13 19)",
+                    "oklch(74% 0.1 19)",
+                    "oklch(86% 0.06 19)",
+                    "oklch(95% 0.02 19)"
+                ]
+            }
+        },
+        "typographyMeta": {
+            "headline": {
+                "displayName": "Question",
+                "purpose": "Current question or page task."
+            },
+            "body": {
+                "displayName": "Body",
+                "purpose": "Answers and instructions."
+            },
+            "action": {
+                "displayName": "Action",
+                "purpose": "Forward and Back buttons."
+            }
+        }
+    },
+    "components": [
+        {
+            "name": "Primary action",
+            "kind": "button",
+            "refersTo": "button-primary",
+            "description": "Advance the current step.",
+            "html": "<button class=\"ds-primary\">Continue</button>",
+            "css": ".ds-primary{padding:13px 18px;border:1px solid #2354af;border-radius:8px;font:600 16px/1.5 system-ui,sans-serif;cursor:pointer;background:#2354af;color:white}.ds-primary:hover{background:#183e88}.ds-primary:focus-visible{outline:3px solid #3268cc;outline-offset:3px}"
+        },
+        {
+            "name": "Back",
+            "kind": "button",
+            "refersTo": "button-back",
+            "description": "Return to the previous step.",
+            "html": "<button class=\"ds-back\">Back</button>",
+            "css": ".ds-back{padding:13px 18px;border:1px solid #2354af;border-radius:8px;font:600 16px/1.5 system-ui,sans-serif;cursor:pointer;background:white;color:#2354af}.ds-back:focus-visible{outline:3px solid #3268cc;outline-offset:3px}"
+        },
+        {
+            "name": "Edit answer",
+            "kind": "button",
+            "refersTo": "button-edit",
+            "description": "Change a reviewed answer.",
+            "html": "<button class=\"ds-edit\">Edit</button>",
+            "css": ".ds-edit{background:none;border:0;color:#2354af;text-decoration:underline;padding:8px;font:16px/1.5 system-ui,sans-serif;cursor:pointer}.ds-edit:focus-visible{outline:3px solid #3268cc;outline-offset:3px}"
+        },
+        {
+            "name": "Answer row",
+            "kind": "input",
+            "refersTo": "choice-row",
+            "description": "Select one answer.",
+            "html": "<label class=\"ds-choice\"><input type=\"radio\" name=\"company\">Anthropic (Claude)</label>",
+            "css": ".ds-choice{display:flex;align-items:center;gap:12px;padding:13px 16px;border:1px solid #bfcbda;border-radius:8px;cursor:pointer;color:#172437;font:16px/1.5 system-ui,sans-serif}.ds-choice input{width:18px;height:18px;accent-color:#2354af}.ds-choice:hover{background:#f7f9fc}.ds-choice:has(:checked){border-color:#2354af;background:#f0f5ff}.ds-choice input:focus-visible{outline:3px solid #3268cc;outline-offset:3px}"
+        },
+        {
+            "name": "Text field",
+            "kind": "input",
+            "refersTo": "text-field",
+            "description": "Write the name of an unlisted company.",
+            "html": "<label class=\"ds-field\">Company name<input></label>",
+            "css": ".ds-field{display:block;font:16px/1.5 system-ui,sans-serif;color:#172437}.ds-field input{display:block;box-sizing:border-box;width:100%;padding:10px;margin-top:5px;border:1px solid #8596ae;border-radius:6px;background:white;color:inherit;font:inherit}.ds-field input:focus-visible{outline:3px solid #3268cc;outline-offset:3px}"
+        },
+        {
+            "name": "Step progress",
+            "kind": "custom",
+            "refersTo": "progress",
+            "description": "Indicate progress through the questions.",
+            "html": "<progress class=\"ds-progress\" aria-label=\"Questionnaire progress\" value=\"1\" max=\"17\"></progress>",
+            "css": ".ds-progress{display:block;width:100%;height:5px;border:0;background:#e6ebf1;accent-color:#2354af}.ds-progress::-webkit-progress-bar{background:#e6ebf1}.ds-progress::-webkit-progress-value{background:#2354af}"
+        }
+    ],
+    "narrative": {
+        "northStar": "Standard survey",
+        "overview": "The page gives each question a clear reading order. The respondent sees the task, its possible answers, and the action that moves the report forward.\n\nWhite space separates groups. Blue carries interaction and progress; the question remains the strongest text on the page.",
+        "keyCharacteristics": [
+            "One readable column at phone and desktop widths.",
+            "Native selection controls in full-width labeled rows.",
+            "A single filled action button at the end of each step."
+        ],
+        "rules": [
+            {
+                "name": "The Selection Rule",
+                "body": "Show a native checked indicator and change the row border and background together.",
+                "section": "colors"
+            }
+        ],
+        "dos": [
+            "Keep the native checked indicator visible inside a selected row.",
+            "Keep keyboard focus visible on controls.",
+            "Let long questions and answers wrap."
+        ],
+        "donts": [
+            "Don't put each question inside a raised panel.",
+            "Don't use the error color to indicate ordinary selection."
+        ]
+    }
+}

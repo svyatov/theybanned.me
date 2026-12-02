@@ -1,6 +1,6 @@
 {
-  "files": ["resources/views/home.html"],
-  "insertBefore": "</body>",
-  "commentSyntax": "html",
-  "cspChecked": true
+    "files": ["resources/views/home.html", "resources/views/questionnaire.html"],
+    "insertBefore": "</body>",
+    "commentSyntax": "html",
+    "cspChecked": true
 }
