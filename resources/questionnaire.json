@@ -1,0 +1,145 @@
+[
+    {
+        "id": "company",
+        "question": "Which company took action on your account?",
+        "choices": ["Anthropic (Claude)", "OpenAI (ChatGPT)", "Google (Gemini)", "SpaceXSI (Grok)", "Another company"]
+    },
+    {
+        "id": "action",
+        "question": "What happened when you lost access?",
+        "choices": [
+            "My account is suspended or closed",
+            "I have to complete verification before I can use the service",
+            "Both apply"
+        ],
+        "choiceLabels": {
+            "My account is suspended or closed": "My account was suspended or closed",
+            "I have to complete verification before I can use the service": "I had to complete verification to regain access",
+            "Both apply": "Both happened"
+        }
+    },
+    { "id": "incident_month", "question": "When did this happen?", "kind": "month" },
+    {
+        "id": "incident_count",
+        "question": "How many times has this company blocked your access, including this incident?",
+        "kind": "count"
+    },
+    {
+        "id": "reason",
+        "question": "What reason did the company give for suspending or closing your account?",
+        "choices": [
+            "Identity or age verification",
+            "Account security",
+            "Location or regional eligibility",
+            "Billing or payment",
+            "Usage policy",
+            "Another reason",
+            "No reason given",
+            "I don’t remember"
+        ]
+    },
+    {
+        "id": "appeal",
+        "question": "Did you appeal the suspension or closure?",
+        "choices": ["Yes", "No", "There was no appeal option"]
+    },
+    {
+        "id": "account_age",
+        "question": "How old was your account when this happened?",
+        "choices": ["< 1 month", "1–4 months", "5–7 months", "8–11 months", "12+ months"]
+    },
+    {
+        "id": "price",
+        "question": "How much did your plan cost per month?",
+        "choices": ["Free or free trial", "≈ $20", "≈ $100", "≈ $200", "$300+", "Pay as you go", "I don’t know"]
+    },
+    {
+        "id": "refund",
+        "question": "How much of your subscription payment for the affected billing period have you received back so far?",
+        "choices": ["Full refund received", "Partial refund received", "No refund"]
+    },
+    {
+        "id": "access",
+        "question": "How were you accessing the service when this happened?",
+        "choices": [
+            "Website",
+            "Mobile app",
+            "Native coding tool",
+            "Third-party coding tool",
+            "API or developer console",
+            "Third-party integration"
+        ]
+    },
+    {
+        "id": "purpose",
+        "question": "What did you mainly use the service for?",
+        "maxSelections": 3,
+        "choices": [
+            "Software development",
+            "Research or data analysis",
+            "Writing or editing",
+            "Design or media creation",
+            "Cybersecurity",
+            "Education or study",
+            "Personal tasks",
+            "Something else"
+        ]
+    },
+    {
+        "id": "weekly_limit_count_4_weeks",
+        "question": "In the four weeks before the account action, how many times did you reach your weekly usage limit?",
+        "choices": ["0-1", "2-3", "4+", "My plan had no weekly limit"]
+    },
+    { "id": "residence", "question": "Which country or territory did you live in at the time?", "kind": "country" },
+    {
+        "id": "location",
+        "question": "Where were you physically located the last time you used the service before this happened?",
+        "kind": "location"
+    },
+    {
+        "id": "document_submitted",
+        "question": "Did you submit an identity document for this verification request?",
+        "choices": ["Yes", "No"]
+    },
+    {
+        "id": "documents",
+        "question": "What type of document did you submit?",
+        "choices": [
+            "Passport",
+            "National identity card",
+            "Residence permit or card",
+            "Driver’s license",
+            "Other identity document"
+        ]
+    },
+    {
+        "id": "card_used",
+        "question": "Was a payment card used for this account?",
+        "choices": ["Yes", "No"]
+    },
+    {
+        "id": "card_country",
+        "question": "In which country or territory was the payment card for this account issued?",
+        "kind": "country"
+    },
+    {
+        "id": "vpn",
+        "question": "Were you connected to a VPN the last time you used the service before this happened?",
+        "choices": ["Yes", "No"]
+    },
+    {
+        "id": "vpn_type",
+        "question": "What kind of VPN were you using?",
+        "choices": [
+            "A commercial VPN service, free or paid",
+            "A VPN I set up myself",
+            "A work or school VPN",
+            "Another type"
+        ]
+    },
+    {
+        "id": "vpn_country",
+        "question": "Which country or territory did your VPN connection appear to come from?",
+        "kind": "country"
+    }
+]

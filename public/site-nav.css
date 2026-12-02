@@ -1,0 +1,23 @@
+.site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 16px;
+    padding: 10px max(24px, calc((100% - 960px) / 2));
+    border-bottom: 1px solid #d9dfe7;
+}
+.site-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #2354af;
+    text-underline-offset: 3px;
+}
+.site-nav .brand {
+    color: #172437;
+    font-size: 20px;
+    font-weight: 720;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+}

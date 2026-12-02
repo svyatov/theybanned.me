@@ -17,7 +17,7 @@ export default defineConfig({
     },
     plugins: lazyPlugins(() => [
         laravel({
-            input: 'resources/js/app.tsx',
+            input: ['resources/js/app.tsx', 'resources/js/questionnaire.tsx'],
             refresh: ['resources/views/**'],
             // The Rust server uses HTTP by default.
             detectTls: false,

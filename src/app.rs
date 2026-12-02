@@ -1,6 +1,5 @@
 use laravel::Application;
 use laravel::foundation::ApplicationBuilder;
-use laravel::view::Html;
 
 pub fn configure() -> ApplicationBuilder {
     Application::configure()
@@ -9,7 +8,9 @@ pub fn configure() -> ApplicationBuilder {
         .with_routing(|routing, _| {
             routing
                 .routes(|route| {
-                    route.get("/", async || Html::raw(include_str!("../resources/views/home.html")));
+                    route.view("/reports/new", "questionnaire");
+                    route.post("/reports", crate::reports::store);
+                    route.view("/", "home");
                 })
                 .health("/up");
         })

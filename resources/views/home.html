@@ -4,18 +4,21 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>TheyBanned.Me</title>
+        <link rel="stylesheet" href="/site-nav.css">
         <style>
             body {
                 margin: 0;
                 min-height: 100vh;
                 min-height: 100dvh;
                 display: grid;
-                place-items: center;
+                grid-template-rows: auto 1fr;
                 font-family: system-ui, sans-serif;
             }
+            main { place-self: center; }
         </style>
     </head>
     <body>
-        <main><h1>TheyBanned.Me</h1></main>
+        {% include "site-nav.html" %}
+        <main><h1>TheyBanned.Me</h1><a href="/reports/new">Report an account lockout</a></main>
     </body>
 </html>
