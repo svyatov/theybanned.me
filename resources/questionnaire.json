@@ -2,16 +2,22 @@
     {
         "id": "company",
         "question": "Which company took action on your account?",
-        "choices": ["Anthropic (Claude)", "OpenAI (ChatGPT)", "Google (Gemini)", "SpaceXSI (Grok)", "Another company"]
+        "choices": {
+            "Anthropic (Claude)": 1,
+            "OpenAI (ChatGPT)": 2,
+            "Google (Gemini)": 3,
+            "SpaceXSI (Grok)": 4,
+            "Another company": 5
+        }
     },
     {
         "id": "action",
         "question": "What happened when you lost access?",
-        "choices": [
-            "My account is suspended or closed",
-            "I have to complete verification before I can use the service",
-            "Both apply"
-        ],
+        "choices": {
+            "My account is suspended or closed": 1,
+            "I have to complete verification before I can use the service": 2,
+            "Both apply": 3
+        },
         "choiceLabels": {
             "My account is suspended or closed": "My account was suspended or closed",
             "I have to complete verification before I can use the service": "I had to complete verification to regain access",
@@ -27,68 +33,95 @@
     {
         "id": "reason",
         "question": "What reason did the company give for suspending or closing your account?",
-        "choices": [
-            "Identity or age verification",
-            "Account security",
-            "Location or regional eligibility",
-            "Billing or payment",
-            "Usage policy",
-            "Another reason",
-            "No reason given",
-            "I don’t remember"
-        ]
+        "choices": {
+            "Identity or age verification": 1,
+            "Account security": 2,
+            "Location or regional eligibility": 3,
+            "Billing or payment": 4,
+            "Usage policy": 5,
+            "Another reason": 6,
+            "No reason given": 7,
+            "I don’t remember": 8
+        }
     },
     {
         "id": "appeal",
         "question": "Did you appeal the suspension or closure?",
-        "choices": ["Yes", "No", "There was no appeal option"]
+        "choices": {
+            "Yes": 1,
+            "No": 2,
+            "There was no appeal option": 3
+        }
     },
     {
         "id": "account_age",
         "question": "How old was your account when this happened?",
-        "choices": ["< 1 month", "1–4 months", "5–7 months", "8–11 months", "12+ months"]
+        "choices": {
+            "< 1 month": 1,
+            "1–4 months": 2,
+            "5–7 months": 3,
+            "8–11 months": 4,
+            "12+ months": 5
+        }
     },
     {
         "id": "price",
         "question": "How much did your plan cost per month?",
-        "choices": ["Free or free trial", "≈ $20", "≈ $100", "≈ $200", "$300+", "Pay as you go", "I don’t know"]
+        "choices": {
+            "Free or free trial": 1,
+            "≈ $20": 2,
+            "≈ $100": 3,
+            "≈ $200": 4,
+            "$300+": 5,
+            "Pay as you go": 6,
+            "I don’t know": 7
+        }
     },
     {
         "id": "refund",
         "question": "How much of your subscription payment for the affected billing period have you received back so far?",
-        "choices": ["Full refund received", "Partial refund received", "No refund"]
+        "choices": {
+            "Full refund received": 1,
+            "Partial refund received": 2,
+            "No refund": 3
+        }
     },
     {
         "id": "access",
         "question": "How were you accessing the service when this happened?",
-        "choices": [
-            "Website",
-            "Mobile app",
-            "Native coding tool",
-            "Third-party coding tool",
-            "API or developer console",
-            "Third-party integration"
-        ]
+        "choices": {
+            "Website": 1,
+            "Mobile app": 2,
+            "Native coding tool": 3,
+            "Third-party coding tool": 4,
+            "API or developer console": 5,
+            "Third-party integration": 6
+        }
     },
     {
         "id": "purpose",
         "question": "What did you mainly use the service for?",
         "maxSelections": 3,
-        "choices": [
-            "Software development",
-            "Research or data analysis",
-            "Writing or editing",
-            "Design or media creation",
-            "Cybersecurity",
-            "Education or study",
-            "Personal tasks",
-            "Something else"
-        ]
+        "choices": {
+            "Software development": 1,
+            "Research or data analysis": 2,
+            "Writing or editing": 3,
+            "Design or media creation": 4,
+            "Cybersecurity": 5,
+            "Education or study": 6,
+            "Personal tasks": 7,
+            "Something else": 8
+        }
     },
     {
         "id": "weekly_limit_count_4_weeks",
         "question": "In the four weeks before the account action, how many times did you reach your weekly usage limit?",
-        "choices": ["0-1", "2-3", "4+", "My plan had no weekly limit"]
+        "choices": {
+            "0-1": 1,
+            "2-3": 2,
+            "4+": 3,
+            "My plan had no weekly limit": 4
+        }
     },
     { "id": "residence", "question": "Which country or territory did you live in at the time?", "kind": "country" },
     {
@@ -99,23 +132,29 @@
     {
         "id": "document_submitted",
         "question": "Did you submit an identity document for this verification request?",
-        "choices": ["Yes", "No"]
+        "choices": {
+            "Yes": 1,
+            "No": 2
+        }
     },
     {
         "id": "documents",
         "question": "What type of document did you submit?",
-        "choices": [
-            "Passport",
-            "National identity card",
-            "Residence permit or card",
-            "Driver’s license",
-            "Other identity document"
-        ]
+        "choices": {
+            "Passport": 1,
+            "National identity card": 2,
+            "Residence permit or card": 3,
+            "Driver’s license": 4,
+            "Other identity document": 5
+        }
     },
     {
         "id": "card_used",
         "question": "Was a payment card used for this account?",
-        "choices": ["Yes", "No"]
+        "choices": {
+            "Yes": 1,
+            "No": 2
+        }
     },
     {
         "id": "card_country",
@@ -125,17 +164,20 @@
     {
         "id": "vpn",
         "question": "Were you connected to a VPN the last time you used the service before this happened?",
-        "choices": ["Yes", "No"]
+        "choices": {
+            "Yes": 1,
+            "No": 2
+        }
     },
     {
         "id": "vpn_type",
         "question": "What kind of VPN were you using?",
-        "choices": [
-            "A commercial VPN service, free or paid",
-            "A VPN I set up myself",
-            "A work or school VPN",
-            "Another type"
-        ]
+        "choices": {
+            "A commercial VPN service, free or paid": 1,
+            "A VPN I set up myself": 2,
+            "A work or school VPN": 3,
+            "Another type": 4
+        }
     },
     {
         "id": "vpn_country",

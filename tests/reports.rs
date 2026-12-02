@@ -46,9 +46,9 @@ async fn all_applicable_followups_are_required_together(app: Application) {
     answers["refund"] = json!("No refund");
     answers["vpn"] = json!("Yes");
     answers["vpn_type"] = json!("A VPN I set up myself");
-    answers["vpn_country"] = json!("GE");
+    answers["vpn_country"] = json!("DE");
     answers["document_submitted"] = json!("Yes");
-    answers["documents"] = json!([{"type":"Passport","issuing_country":"CA"}]);
+    answers["documents"] = json!([{"type":"Passport","issuing_country":"FR"}]);
     for field in body["answers"].as_object().unwrap().keys() {
         let mut incomplete = body.clone();
         incomplete["answers"].as_object_mut().unwrap().remove(field);
@@ -57,6 +57,17 @@ async fn all_applicable_followups_are_required_together(app: Application) {
     app.assert_database_count("ban_reports", 0).await;
     app.post("/reports").json(body).await.assert_created();
     app.assert_database_count("ban_reports", 1).await;
+    app.assert_database_has(
+        "ban_reports",
+        json!({
+            "company": 5, "company_name": "Example", "action": 3, "reason": 2, "appeal": 1,
+            "price": 5, "refund": 3, "account_age": 2, "weekly_limit_count_4_weeks": 2,
+            "residence": "AM", "location": "GE", "card_country": "CA", "vpn_country": "DE",
+            "vpn": true, "vpn_type": 2, "card_used": true, "document_submitted": true,
+            "document_type": 1, "document_issuing_country": "FR", "incident_count": 1
+        }),
+    )
+    .await;
 }
 
 #[laravel::test]
@@ -197,10 +208,30 @@ async fn multiple_company_reasons_are_rejected(app: Application) {
 #[laravel::test]
 async fn repeated_submission_saves_one_report(app: Application) {
     let body = report();
-    for _ in 0..2 {
-        app.post("/reports").json(body.clone()).await.assert_created();
-    }
+    app.post("/reports").json(body.clone()).await.assert_created();
+    let mut retry = body;
+    retry["answers"]["company"] = json!("Anthropic (Claude)");
+    retry["answers"]["access"] = json!(["Third-party integration"]);
+    retry["answers"]["purpose"] = json!(["Cybersecurity"]);
+    app.post("/reports").json(retry).await.assert_created();
     app.assert_database_count("ban_reports", 1).await;
+    let row = laravel::db::query!(
+        "SELECT incident_month::text AS month FROM ban_reports
+        WHERE company = 2 AND vpn_country IS NULL AND document_type IS NULL AND refund IS NULL"
+    )
+    .select_one()
+    .await
+    .unwrap()
+    .unwrap();
+    assert_eq!(row.try_get::<String>("month").unwrap(), "2026-03-01");
+    app.assert_database_count("report_access", 4).await;
+    for code in 1..=4 {
+        app.assert_database_has("report_access", json!({"choice_code": code}))
+            .await;
+    }
+    app.assert_database_count("report_purposes", 1).await;
+    app.assert_database_has("report_purposes", json!({"choice_code": 6}))
+        .await;
 }
 
 #[laravel::test]

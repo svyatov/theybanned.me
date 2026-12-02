@@ -1,10 +1,13 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import questions from '../questionnaire.json';
+import questionnaire from '../questionnaire.json';
 import codes from '../country-codes.json';
 import '../css/questionnaire.css';
 
 type Answers = Record<string, string | string[]>;
+const questions = questionnaire.map((question) =>
+    question.choices ? { ...question, choices: Object.keys(question.choices) } : question,
+);
 const names = new Intl.DisplayNames(['en'], { type: 'region' });
 const countries = codes
     .map((code) => ({ code, name: names.of(code) ?? code }))
