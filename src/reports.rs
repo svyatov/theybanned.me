@@ -90,7 +90,7 @@ async fn save_report(key: &str, answers: &Value) -> laravel::Result<()> {
     // Both child inserts read only the newly inserted parent. A retry yields zero rows.
     db::query!(
         "WITH report AS (
-        INSERT INTO ban_reports (submission_key, company, company_name, action, incident_month,
+        INSERT INTO reports (submission_key, company, company_name, action, incident_month,
             incident_count, reason, appeal, account_age, price, refund, weekly_limit_count_4_weeks,
             residence, location, document_submitted, document_type, document_issuing_country,
             card_used, card_country, vpn, vpn_type, vpn_country)

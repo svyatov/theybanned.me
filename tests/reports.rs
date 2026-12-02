@@ -33,7 +33,7 @@ async fn hidden_or_unknown_answers_cannot_replace_required_answers(app: Applicat
         body["answers"][unexpected] = value;
         app.post("/reports").json(body).await.assert_unprocessable();
     }
-    app.assert_database_count("ban_reports", 0).await;
+    app.assert_database_count("reports", 0).await;
 }
 
 #[laravel::test]
@@ -54,11 +54,11 @@ async fn all_applicable_followups_are_required_together(app: Application) {
         incomplete["answers"].as_object_mut().unwrap().remove(field);
         app.post("/reports").json(incomplete).await.assert_unprocessable();
     }
-    app.assert_database_count("ban_reports", 0).await;
+    app.assert_database_count("reports", 0).await;
     app.post("/reports").json(body).await.assert_created();
-    app.assert_database_count("ban_reports", 1).await;
+    app.assert_database_count("reports", 1).await;
     app.assert_database_has(
-        "ban_reports",
+        "reports",
         json!({
             "company": 5, "company_name": "Example", "action": 3, "reason": 2, "appeal": 1,
             "price": 5, "refund": 3, "account_age": 2, "weekly_limit_count_4_weeks": 2,
@@ -157,7 +157,7 @@ async fn access_requires_at_least_one_distinct_listed_method(app: Application) {
         body["answers"]["access"] = invalid;
         app.post("/reports").json(body).await.assert_unprocessable();
     }
-    app.assert_database_count("ban_reports", 0).await;
+    app.assert_database_count("reports", 0).await;
 }
 
 #[laravel::test]
@@ -202,7 +202,7 @@ async fn multiple_company_reasons_are_rejected(app: Application) {
     let mut body = report();
     body["answers"]["reason"] = json!(["Account security", "Usage policy"]);
     app.post("/reports").json(body).await.assert_unprocessable();
-    app.assert_database_count("ban_reports", 0).await;
+    app.assert_database_count("reports", 0).await;
 }
 
 #[laravel::test]
@@ -214,9 +214,9 @@ async fn repeated_submission_saves_one_report(app: Application) {
     retry["answers"]["access"] = json!(["Third-party integration"]);
     retry["answers"]["purpose"] = json!(["Cybersecurity"]);
     app.post("/reports").json(retry).await.assert_created();
-    app.assert_database_count("ban_reports", 1).await;
+    app.assert_database_count("reports", 1).await;
     let row = laravel::db::query!(
-        "SELECT incident_month::text AS month FROM ban_reports
+        "SELECT incident_month::text AS month FROM reports
         WHERE company = 2 AND vpn_country IS NULL AND document_type IS NULL AND refund IS NULL"
     )
     .select_one()
@@ -248,5 +248,5 @@ async fn vpn_and_unlisted_company_require_their_followups(app: Application) {
     app.post("/reports").json(body.clone()).await.assert_created();
     body["answers"]["vpn"] = json!("No");
     app.post("/reports").json(body).await.assert_unprocessable();
-    app.assert_database_count("ban_reports", 1).await;
+    app.assert_database_count("reports", 1).await;
 }
