@@ -15,6 +15,7 @@
     text-underline-offset: 3px;
 }
 .site-nav .brand {
+    gap: 8px;
     color: #172437;
     font-size: 20px;
     font-weight: 720;
