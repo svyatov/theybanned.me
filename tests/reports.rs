@@ -45,14 +45,11 @@ async fn verification_is_required_before_saving_or_claiming_the_limit(app: Appli
 }
 
 #[laravel::test]
-async fn homepage_counts_completed_reports_after_five_minutes(app: Application) {
+async fn homepage_counts_a_report_immediately_after_submission(app: Application) {
     let _verification = verified_widget();
-    use laravel::prelude::*;
 
     app.get("/").await.assert_see("0 reports received");
     app.post("/reports").json(report()).await.assert_created();
-    app.get("/").await.assert_see("0 reports received");
-    app.travel(5.minutes());
     app.get("/").await.assert_see("1 report received");
 }
 

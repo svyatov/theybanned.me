@@ -8,6 +8,8 @@ use laravel::validation::ValidRequest;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
+pub(crate) const COUNT_CACHE_KEY: &str = "reports:count";
+
 #[derive(Deserialize)]
 struct Question {
     id: String,
@@ -121,6 +123,9 @@ pub async fn store(input: ValidRequest<Submission>) -> laravel::Result<(StatusCo
             StatusCode::UNPROCESSABLE_ENTITY,
             "Select a listed company or enter its name",
         ));
+    }
+    if let Err(error) = laravel::cache::forget(COUNT_CACHE_KEY).await {
+        eprintln!("Report saved, but the cached report count could not be cleared: {error}");
     }
     Ok((StatusCode::CREATED, "Report saved"))
 }

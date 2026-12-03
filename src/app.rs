@@ -4,7 +4,7 @@ use laravel::prelude::*;
 use laravel::{cache, db};
 
 async fn homepage() -> laravel::Result<laravel::view::View> {
-    let report_count = cache::remember("reports:count", 5.minutes(), async || {
+    let report_count = cache::remember(crate::reports::COUNT_CACHE_KEY, 5.minutes(), async || {
         db::table("reports").count().await
     })
     .await?;
