@@ -17,9 +17,3 @@ pub struct ReportLimits {
     #[env("TRUSTED_PROXIES")]
     pub trusted_proxies: Option<String>,
 }
-
-#[derive(Debug, Clone, Section)]
-pub struct Sentry {
-    #[env("SENTRY_DSN")]
-    pub dsn: Option<String>,
-}
