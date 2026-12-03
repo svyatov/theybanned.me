@@ -1,4 +1,5 @@
 .site-nav {
+    color-scheme: only light;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
