@@ -1,9 +1,9 @@
 @layer components {
     .questionnaire {
-        @apply mx-auto w-full max-w-xl px-6 py-8 sm:py-12 lg:py-16 has-[.report-review]:max-w-3xl;
+        @apply mx-auto w-full max-w-xl px-6 py-10 sm:py-16 lg:py-20 has-[.report-review]:max-w-3xl;
     }
     .questionnaire h1 {
-        @apply mb-6 text-3xl font-semibold tracking-tight md:text-4xl;
+        @apply mb-7 text-3xl leading-tight font-[550] tracking-tight text-balance md:text-[2.65rem];
     }
     .questionnaire h1[tabindex='-1']:focus {
         outline: none;
@@ -18,7 +18,7 @@
         @apply text-error;
     }
     .questionnaire progress {
-        @apply mt-2.5 mb-9 block h-1.25 w-full appearance-none border-0 bg-line;
+        @apply mt-3 mb-10 block h-1 w-full appearance-none border-0 bg-line;
     }
     progress::-webkit-progress-bar {
         @apply bg-line;
@@ -31,7 +31,7 @@
     }
 
     .choice {
-        @apply my-2 flex cursor-pointer items-center gap-3 rounded-lg border border-line px-4 py-3 hover:bg-wash has-checked:border-primary has-checked:bg-wash;
+        @apply my-2 flex min-h-13 cursor-pointer items-center gap-3 rounded-lg border border-line bg-paper px-4 py-3 hover:border-field-line hover:bg-wash has-checked:border-primary has-checked:bg-wash;
     }
     .choice input {
         @apply size-4.5 shrink-0;

@@ -2,34 +2,34 @@
 name: TheyBanned.Me
 description: A community reporting homepage and questionnaire with light and dark themes.
 colors:
-  paper: "light-dark(#fafafc, #17181b)"
-  ink: "light-dark(#202126, #f1f1f4)"
-  muted: "light-dark(#55565f, #b8b9c0)"
-  primary: "light-dark(#272727, #e8e8e8)"
-  on-primary: "light-dark(#fff, #151619)"
-  hover: "light-dark(#414141, #ffffff)"
-  wash: "light-dark(#ededed, #303030)"
-  line: "light-dark(#d7d7dd, #404148)"
-  field-line: "light-dark(#85858f, #85858f)"
+  paper: "light-dark(#fcfcfb, #101112)"
+  ink: "light-dark(#141516, #f4f4f1)"
+  muted: "light-dark(#53565a, #b2b4b8)"
+  primary: "light-dark(#141516, #f4f4f1)"
+  on-primary: "light-dark(#fcfcfb, #101112)"
+  hover: "light-dark(#383a3d, #dadbd8)"
+  wash: "light-dark(#f5f5f2, #191a1c)"
+  line: "light-dark(#d9dad7, #37393b)"
+  field-line: "light-dark(#797b7d, #85888a)"
   error: "light-dark(#962c33, #ffa6a6)"
 typography:
   display:
-    fontFamily: "system-ui, sans-serif"
-    fontSize: "text-4xl md:text-6xl"
-    fontWeight: 500
-    lineHeight: "Tailwind default"
+    fontFamily: "Geist, sans-serif"
+    fontSize: "clamp(2.8rem, 6.8vw, 6rem)"
+    fontWeight: 550
+    lineHeight: 1
   headline:
-    fontFamily: "system-ui, sans-serif"
-    fontSize: "text-3xl md:text-4xl"
-    fontWeight: 600
-    lineHeight: "Tailwind default"
+    fontFamily: "Geist, sans-serif"
+    fontSize: "text-3xl md:text-[2.65rem]"
+    fontWeight: 550
+    lineHeight: 1.25
     letterSpacing: "-0.025em"
   body:
-    fontFamily: "system-ui, sans-serif"
+    fontFamily: "Geist, sans-serif"
     fontSize: "100%"
     lineHeight: 1.5
   action:
-    fontFamily: "system-ui, sans-serif"
+    fontFamily: "Geist, sans-serif"
     fontWeight: 600
 rounded:
   field: "6px"
@@ -61,7 +61,7 @@ components:
     padding: "10px"
     width: "100%"
   progress:
-    height: "5px"
+    height: "4px"
     width: "100%"
 ---
 
@@ -69,8 +69,8 @@ components:
 
 <!-- impeccable:design-map -->
 Name: TheyBanned.Me
-Colors: primary: primary light-dark(#272727, #e8e8e8); neutral: paper light-dark(#fafafc, #17181b); error: error light-dark(#962c33, #ffa6a6); primary: hover light-dark(#414141, #ffffff) (+6 more in the sidecar)
-Fonts: system-ui (display, headline, body, action)
+Colors: primary: primary light-dark(#141516, #f4f4f1); neutral: paper light-dark(#fcfcfb, #101112); error: error light-dark(#962c33, #ffa6a6); primary: hover light-dark(#383a3d, #dadbd8) (+6 more in the sidecar)
+Fonts: Geist (display, headline, body, action)
 Spacing: row 8px, gap 12px, inset 16px, group 24px
 Radius: field 6px, control 8px
 Rules:

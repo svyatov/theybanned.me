@@ -10,6 +10,13 @@
                 "files": ["resources/views/home.html"],
                 "createdAt": "2026-12-03T01:00:06.613Z",
                 "reason": "Browser measurements: heading to intro ratio 2.84 at 375px and 3.96 at 1440px, both above 1.25."
+            },
+            {
+                "rule": "overused-font",
+                "value": "geist",
+                "files": ["resources/css/app.css"],
+                "createdAt": "2026-12-03T14:32:08.091Z",
+                "reason": "Design selection: the approved Monochrome Studio preview uses Geist, matching the requested Vercel reference."
             }
         ]
     }

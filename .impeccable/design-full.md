@@ -2,34 +2,34 @@
 name: TheyBanned.Me
 description: A community reporting homepage and questionnaire with light and dark themes.
 colors:
-  paper: "light-dark(#fafafc, #17181b)"
-  ink: "light-dark(#202126, #f1f1f4)"
-  muted: "light-dark(#55565f, #b8b9c0)"
-  primary: "light-dark(#272727, #e8e8e8)"
-  on-primary: "light-dark(#fff, #151619)"
-  hover: "light-dark(#414141, #ffffff)"
-  wash: "light-dark(#ededed, #303030)"
-  line: "light-dark(#d7d7dd, #404148)"
-  field-line: "light-dark(#85858f, #85858f)"
+  paper: "light-dark(#fcfcfb, #101112)"
+  ink: "light-dark(#141516, #f4f4f1)"
+  muted: "light-dark(#53565a, #b2b4b8)"
+  primary: "light-dark(#141516, #f4f4f1)"
+  on-primary: "light-dark(#fcfcfb, #101112)"
+  hover: "light-dark(#383a3d, #dadbd8)"
+  wash: "light-dark(#f5f5f2, #191a1c)"
+  line: "light-dark(#d9dad7, #37393b)"
+  field-line: "light-dark(#797b7d, #85888a)"
   error: "light-dark(#962c33, #ffa6a6)"
 typography:
   display:
-    fontFamily: "system-ui, sans-serif"
-    fontSize: "text-4xl md:text-6xl"
-    fontWeight: 500
-    lineHeight: "Tailwind default"
+    fontFamily: "Geist, sans-serif"
+    fontSize: "clamp(2.8rem, 6.8vw, 6rem)"
+    fontWeight: 550
+    lineHeight: 1
   headline:
-    fontFamily: "system-ui, sans-serif"
-    fontSize: "text-3xl md:text-4xl"
-    fontWeight: 600
-    lineHeight: "Tailwind default"
+    fontFamily: "Geist, sans-serif"
+    fontSize: "text-3xl md:text-[2.65rem]"
+    fontWeight: 550
+    lineHeight: 1.25
     letterSpacing: "-0.025em"
   body:
-    fontFamily: "system-ui, sans-serif"
+    fontFamily: "Geist, sans-serif"
     fontSize: "100%"
     lineHeight: 1.5
   action:
-    fontFamily: "system-ui, sans-serif"
+    fontFamily: "Geist, sans-serif"
     fontWeight: 600
 rounded:
   field: "6px"
@@ -55,13 +55,13 @@ components:
     textColor: "{colors.primary}"
   choice-row:
     rounded: "{rounded.control}"
-    padding: "13px 16px"
+    padding: "12px 16px"
   text-field:
     rounded: "{rounded.field}"
     padding: "10px"
     width: "100%"
   progress:
-    height: "5px"
+    height: "4px"
     width: "100%"
 ---
 
@@ -75,17 +75,17 @@ The homepage puts one anonymous reporting action beside the privacy promise. The
 
 Use the shared palette from `resources/css/app.css`. Each color pairs its light and dark values in that order. Monochrome contrast marks actions, focus and progress. Reserve red for errors. The navbar switch overrides the device preference on both pages.
 
-The homepage uses the shared `--home-mark` gradient for the crossed-account symbol. Its `--home-dark-*` tokens define the darker page and header, the hero gradient, secondary text, and the raised report button. The button uses the shared hover color.
+Both themes use a centered invitation on a plain canvas, with the report action above the privacy promise. Fine rules connect the frame to the research and privacy sections.
 
 **The Selection Rule.** Show a native checked indicator and change the row border and background together.
 
 ## Typography
 
-The navbar pairs the crossed-account mark with a compact semibold wordmark in system sans-serif. Medium-weight sans-serif headings lead the homepage. System sans-serif also carries instructions, questionnaire headings and controls.
+Self-hosted Geist sets the wordmark, display type, body and controls. Use weight 550 for display and question headings.
 
 ## Layout
 
-The navbar and homepage share a centered 64rem frame. Below the invitation, three equal columns explain the research, questions, and privacy practices. They stack below 64rem. A compact report count follows the research purpose. Questionnaire steps use a 36rem column with 24px side padding. Review expands to 48rem. At 40rem and above, each review label takes one grid column and its answer takes two.
+The navbar and homepage share a centered 73rem frame. Each information row pairs its heading with a reading column. The columns stack below 40rem. Questionnaire steps use a 36rem column with 24px side padding. Review expands to 48rem. At 40rem and above, each review label takes one grid column and its answer takes two.
 
 ## Components
 
