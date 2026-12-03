@@ -284,7 +284,7 @@ async fn simultaneous_reports_from_one_ip_save_one_report(app: Application) {
     blocked.assert_status(429);
     let seconds: i32 = blocked.header("retry-after").unwrap().parse().unwrap();
     assert!((86_390..=86_400).contains(&seconds));
-    app.assert_database_count("companies", 5).await;
+    app.assert_database_count("companies", 6).await;
     app.assert_database_count("report_submission_limits", 1).await;
     app.assert_database_count("reports", 1).await;
 }
@@ -376,7 +376,7 @@ async fn write_ins_share_an_id_and_become_selectable_after_verification(app: App
         .json(body.clone())
         .await
         .assert_created();
-    app.assert_database_count("companies", 5).await;
+    app.assert_database_count("companies", 6).await;
     body["submission_key"] = json!("33333333-3333-4333-8333-333333333333");
     body["answers"]["company"] = json!(id);
     body["answers"].as_object_mut().unwrap().remove("company_name");
