@@ -1,5 +1,5 @@
 blank_issues_enabled: true
 contact_links:
-  - name: Report an account ban or verification request
-    url: https://theybanned.me/reports/new
-    about: Submit your experience through the research questionnaire.
+    - name: Report an account ban or verification request
+      url: https://theybanned.me/reports/new
+      about: Submit your experience through the research questionnaire.
