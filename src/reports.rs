@@ -1,7 +1,7 @@
 use std::collections::{HashMap, HashSet};
 use std::sync::LazyLock;
 
-use crate::report_limits;
+use crate::{config::services::Turnstile, report_limits};
 use laravel::db;
 use laravel::prelude::*;
 use laravel::validation::ValidRequest;
@@ -45,7 +45,17 @@ pub async fn create(request: Request) -> laravel::Result<laravel::view::View> {
     let companies = db::query!("SELECT id, name FROM companies WHERE verified_at IS NOT NULL ORDER BY id")
         .select_as::<CompanyChoice>()
         .await?;
-    Ok(view("questionnaire", data! { companies => companies }).with_header("cache-control", "private, no-store"))
+    let config = laravel::config();
+    let turnstile = config.section::<Turnstile>();
+    let site_key = if turnstile.secret_key.is_empty() {
+        ""
+    } else {
+        &turnstile.site_key
+    };
+    Ok(
+        view("questionnaire", data! { companies => companies, site_key => site_key })
+            .with_header("cache-control", "private, no-store"),
+    )
 }
 
 #[test]
@@ -66,6 +76,9 @@ fn choice_codes_are_unique_within_each_question() {
 pub struct Submission {
     #[validate(required, uuid)]
     submission_key: String,
+    #[validate(required, max_length(2048))]
+    #[serde(rename = "cf-turnstile-response")]
+    turnstile_token: String,
     answers: Value,
 }
 
@@ -73,6 +86,29 @@ pub async fn store(input: ValidRequest<Submission>) -> laravel::Result<(StatusCo
     let (form, request) = input.into_parts();
     if let Err(field) = validate_answers(&form.answers) {
         return Ok((StatusCode::UNPROCESSABLE_ENTITY, field));
+    }
+    let config = laravel::config();
+    let turnstile = config.section::<Turnstile>();
+    let unavailable = (StatusCode::SERVICE_UNAVAILABLE, "Human verification is unavailable");
+    if turnstile.secret_key.is_empty() || turnstile.site_key.is_empty() {
+        return Ok(unavailable);
+    }
+    let verification = laravel::http::client::post("https://challenges.cloudflare.com/turnstile/v0/siteverify")
+        .timeout(8.seconds())
+        .json(serde_json::json!({ "secret": turnstile.secret_key, "response": form.turnstile_token }))
+        .await;
+    let Some(result) = verification
+        .ok()
+        .filter(|r| r.successful())
+        .and_then(|r| r.json::<Value>().ok())
+    else {
+        return Ok(unavailable);
+    };
+    let hostname_allowed = result["hostname"].as_str().is_some_and(|hostname| {
+        !hostname.is_empty() && turnstile.hostnames.split(',').any(|allowed| allowed.trim() == hostname)
+    });
+    if result["success"] != true || result["action"] != "submit_report" || !hostname_allowed {
+        return Ok((StatusCode::FORBIDDEN, "Complete human verification again"));
     }
     if !save_report(
         &form.submission_key,

@@ -139,6 +139,20 @@ main:has(.report-review) {
 .report-review dl {
     margin: 0;
 }
+.review-actions {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    width: min(100%, 300px);
+    margin-inline: auto;
+}
+.review-challenge {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    text-align: center;
+}
+.review-challenge > div {
+    line-height: 0;
+}
 .review-row {
     display: grid;
     grid-template-columns: minmax(0, 34%) minmax(0, 1fr);

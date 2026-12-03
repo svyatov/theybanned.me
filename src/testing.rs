@@ -11,6 +11,9 @@ pub fn configure() -> ApplicationBuilder {
         .for_testing(env!("CARGO_MANIFEST_DIR"))
         .with_envs([
             ("APP_ENV", "testing"),
+            ("TURNSTILE_SITE_KEY", "test-widget"),
+            ("TURNSTILE_SECRET_KEY", "test-secret"),
+            ("TURNSTILE_HOSTNAMES", "test.example"),
             ("APP_DEBUG", "true"),
             ("REPORT_LIMIT_SECRET", "local-test-fixture-only-32-bytes"),
             ("TRUSTED_PROXIES", ""),

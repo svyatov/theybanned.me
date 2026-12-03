@@ -2,6 +2,8 @@
 
 ## Report submission limits
 
+The report form uses the existing Cloudflare Turnstile widget for `theybanned.me`. Set its matching `TURNSTILE_SECRET_KEY` in the server environment and restart the app. For another deployment, configure `TURNSTILE_SITE_KEY` and set `TURNSTILE_HOSTNAMES` to its comma-separated frontend hostnames. Keep local hostnames out of the production list.
+
 Set `REPORT_LIMIT_SECRET` to the output of `openssl rand -hex 32` and use the same value on all application instances. Changing it resets active limits. If a reverse proxy supplies client addresses, set `TRUSTED_PROXIES` to its IP addresses or CIDRs, separated by commas, and configure the proxy to overwrite incoming forwarding headers.
 
 Run `laravel migrate` before serving requests. Run `laravel schedule:run` every minute in production so the hourly task deletes expired tokens. A successful report blocks new submissions from the same public IP for 24 hours. Expired tokens stop blocking submissions even if cleanup is delayed. The application stores the keyed token and expiry separately from reports. Proxy logs and database backups have their own retention settings.

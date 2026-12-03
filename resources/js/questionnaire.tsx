@@ -2,6 +2,7 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from
 import { createRoot } from 'react-dom/client';
 import questionnaire from '../questionnaire.json';
 import countryData from '../countries.json';
+import { HumanVerification } from './turnstile';
 import '../css/questionnaire.css';
 
 type Answers = Record<string, string | string[]>;
@@ -540,6 +541,8 @@ function Report() {
     const [step, setStep] = useState(draft.step);
     const [error, setError] = useState('');
     const [busy, setBusy] = useState(false);
+    const [token, setToken] = useState('');
+    const [verificationAttempt, setVerificationAttempt] = useState(0);
     const [saved, setSaved] = useState(false);
     const [waitSeconds, setWaitSeconds] = useState(0);
     const resume = useCallback(() => setWaitSeconds(0), []);
@@ -728,17 +731,25 @@ function Report() {
         else replaceStep(reviewStep, false);
     }
     async function submit() {
-        if (busy) return;
+        if (busy || !token) return;
         setBusy(true);
         setError('');
         try {
             const response = await fetch('/reports', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-                body: JSON.stringify({ submission_key: key, answers: submissionAnswers(answers) }),
+                body: JSON.stringify({
+                    submission_key: key,
+                    answers: submissionAnswers(answers),
+                    'cf-turnstile-response': token,
+                }),
             });
             if (response.status === 429) {
                 setWaitSeconds(Number(response.headers.get('Retry-After')) || 1);
+                return;
+            }
+            if (response.status === 403) {
+                setError('Complete human verification again to submit your report.');
                 return;
             }
             if (!response.ok) throw new Error();
@@ -746,6 +757,8 @@ function Report() {
         } catch {
             setError('Your submission could not be confirmed. Your answers are still here. Try again.');
         } finally {
+            setToken('');
+            setVerificationAttempt((attempt) => attempt + 1);
             setBusy(false);
         }
     }
@@ -821,11 +834,18 @@ function Report() {
                     </section>
                 ))}
                 {error && <p role="alert">{error}</p>}
-                <nav>
+                <nav className="review-actions" aria-label="Report actions">
                     <button className="back" disabled={busy} onClick={previousQuestion}>
                         Back
                     </button>
-                    <button className="primary" disabled={busy} onClick={submit}>
+                    <div className="review-challenge">
+                        <HumanVerification
+                            key={verificationAttempt}
+                            siteKey={root.dataset.turnstileSiteKey ?? ''}
+                            onToken={setToken}
+                        />
+                    </div>
+                    <button className="primary" disabled={busy || !token} onClick={submit}>
                         {busy ? 'Submitting…' : 'Submit report'}
                     </button>
                 </nav>

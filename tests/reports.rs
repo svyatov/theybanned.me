@@ -1,8 +1,18 @@
-use laravel::testing::prelude::*;
+use laravel::{http::client, testing::prelude::*};
 use serde_json::{Value, json};
+
+const SITEVERIFY: &str = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
+
+fn verified_widget() -> client::HttpFake {
+    client::fake().with(
+        SITEVERIFY,
+        json!({"success": true, "action": "submit_report", "hostname": "test.example"}),
+    )
+}
 
 fn report() -> Value {
     json!({
+        "cf-turnstile-response": "test-token",
         "submission_key": "11111111-1111-4111-8111-111111111111",
         "answers": {
             "company": "OpenAI (ChatGPT)", "action": "Both apply",
@@ -16,7 +26,27 @@ fn report() -> Value {
 }
 
 #[laravel::test]
+async fn verification_is_required_before_saving_or_claiming_the_limit(app: Application) {
+    let mut missing = report();
+    missing.as_object_mut().unwrap().remove("cf-turnstile-response");
+    app.post("/reports").json(missing).await.assert_unprocessable();
+    for result in [
+        json!({"success": false, "error-codes": ["timeout-or-duplicate"]}),
+        json!({"success": true, "action": "different", "hostname": "test.example"}),
+        json!({"success": true, "action": "submit_report", "hostname": "other.example"}),
+    ] {
+        let _verification = client::fake().with(SITEVERIFY, result);
+        app.post("/reports").json(report()).await.assert_status(403);
+    }
+    let _verification = client::fake().with(SITEVERIFY, client::failed_connection());
+    app.post("/reports").json(report()).await.assert_status(503);
+    app.assert_database_count("reports", 0).await;
+    app.assert_database_count("report_submission_limits", 0).await;
+}
+
+#[laravel::test]
 async fn homepage_counts_completed_reports_after_five_minutes(app: Application) {
+    let _verification = verified_widget();
     use laravel::prelude::*;
 
     app.get("/").await.assert_see("0 reports received");
@@ -49,6 +79,7 @@ async fn hidden_or_unknown_answers_cannot_replace_required_answers(app: Applicat
 
 #[laravel::test]
 async fn all_applicable_followups_are_required_together(app: Application) {
+    let _verification = verified_widget();
     let mut body = report();
     let answers = &mut body["answers"];
     answers["company"] = json!("Another company");
@@ -83,6 +114,7 @@ async fn all_applicable_followups_are_required_together(app: Application) {
 
 #[laravel::test]
 async fn incident_count_requires_a_positive_whole_number(app: Application) {
+    let _verification = verified_widget();
     let mut body = report();
     body["answers"].as_object_mut().unwrap().remove("incident_count");
     app.post("/reports").json(body.clone()).await.assert_unprocessable();
@@ -102,6 +134,7 @@ async fn incident_count_requires_a_positive_whole_number(app: Application) {
 
 #[laravel::test]
 async fn verification_accepts_exactly_one_document_with_a_type_and_issuer(app: Application) {
+    let _verification = verified_widget();
     let mut body = report();
     body["answers"]["document_submitted"] = json!("Yes");
     for invalid in [
@@ -127,6 +160,7 @@ async fn verification_accepts_exactly_one_document_with_a_type_and_issuer(app: A
 
 #[laravel::test]
 async fn card_country_applies_only_if_a_card_was_used(app: Application) {
+    let _verification = verified_widget();
     let mut body = report();
     body["answers"]["card_used"] = json!("No");
     app.post("/reports").json(body.clone()).await.assert_unprocessable();
@@ -138,6 +172,7 @@ async fn card_country_applies_only_if_a_card_was_used(app: Application) {
 
 #[laravel::test]
 async fn subscription_refund_is_required_only_for_subscription_plans(app: Application) {
+    let _verification = verified_widget();
     let mut body = report();
     body["answers"]["price"] = json!("≈ $20");
     app.post("/reports").json(body.clone()).await.assert_unprocessable();
@@ -173,6 +208,7 @@ async fn access_requires_at_least_one_distinct_listed_method(app: Application) {
 
 #[laravel::test]
 async fn purpose_allows_one_to_three_distinct_activities(app: Application) {
+    let _verification = verified_widget();
     let mut body = report();
     for invalid in [
         json!([]),
@@ -194,6 +230,7 @@ async fn purpose_allows_one_to_three_distinct_activities(app: Application) {
 
 #[laravel::test]
 async fn suspension_reason_depends_on_the_account_action(app: Application) {
+    let _verification = verified_widget();
     let mut body = report();
     body["answers"]["action"] = json!("I have to complete verification before I can use the service");
     app.post("/reports").json(body.clone()).await.assert_unprocessable();
@@ -218,6 +255,7 @@ async fn multiple_company_reasons_are_rejected(app: Application) {
 
 #[laravel::test]
 async fn a_failed_report_insert_rolls_back_the_ip_claim(app: Application) -> laravel::Result<()> {
+    let _verification = verified_widget();
     laravel::db::query!("ALTER TABLE reports ADD CONSTRAINT simulate_save_failure CHECK (incident_count <> 1)")
         .statement()
         .await?;
@@ -231,6 +269,7 @@ async fn a_failed_report_insert_rolls_back_the_ip_claim(app: Application) -> lar
 
 #[laravel::test]
 async fn simultaneous_reports_from_one_ip_save_one_report(app: Application) {
+    let _verification = verified_widget();
     let mut first = report();
     first["answers"]["company"] = json!("Another company");
     first["answers"]["company_name"] = json!("First write-in");
@@ -252,6 +291,7 @@ async fn simultaneous_reports_from_one_ip_save_one_report(app: Application) {
 
 #[laravel::test]
 async fn the_ip_limit_survives_retries_and_expires_before_cleanup(app: Application) -> laravel::Result<()> {
+    let _verification = verified_widget();
     let first = report();
     let mut second = first.clone();
     second["submission_key"] = json!("22222222-2222-4222-8222-222222222222");
@@ -284,6 +324,7 @@ async fn the_ip_limit_survives_retries_and_expires_before_cleanup(app: Applicati
 
 #[laravel::test]
 async fn repeated_submission_saves_one_report(app: Application) {
+    let _verification = verified_widget();
     let body = report();
     app.post("/reports").json(body.clone()).await.assert_created();
     let mut retry = body;
@@ -313,6 +354,7 @@ async fn repeated_submission_saves_one_report(app: Application) {
 
 #[laravel::test]
 async fn write_ins_share_an_id_and_become_selectable_after_verification(app: Application) -> laravel::Result<()> {
+    let _verification = verified_widget();
     let mut body = report();
     body["answers"]["company"] = json!("Another company");
     body["answers"]["company_name"] = json!("Example Labs");
@@ -366,6 +408,7 @@ async fn write_ins_share_an_id_and_become_selectable_after_verification(app: App
 
 #[laravel::test]
 async fn vpn_and_unlisted_company_require_their_followups(app: Application) {
+    let _verification = verified_widget();
     let mut body = report();
     body["answers"]["vpn"] = json!("Yes");
     body["answers"]["company"] = json!("Another company");

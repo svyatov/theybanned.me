@@ -19,7 +19,7 @@
             <a href="/reports/new">Check again</a>
         </main>
         {% else %}
-        <main id="report" data-companies='{{ companies|tojson }}'><noscript>Enable JavaScript to complete the questionnaire.</noscript></main>
+        <main id="report" data-turnstile-site-key="{{ site_key }}" data-companies='{{ companies|tojson }}'><noscript>Enable JavaScript to complete the questionnaire.</noscript></main>
         {% endif %}
     </body>
 </html>
