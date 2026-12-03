@@ -130,7 +130,4 @@
     [data-theme='dark'] .report-link:active {
         background: var(--home-dark-action-pressed);
     }
-    [data-theme='dark'] .record {
-        @apply border-t-0;
-    }
 }
