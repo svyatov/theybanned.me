@@ -13,7 +13,7 @@ TheyBanned.Me is a research project that collects anonymous reports from people 
 
 ## Run locally
 
-Use Rust 1.99 or later, Node.js with npm, OpenSSL, and a running PostgreSQL server. The [package manifest](package.json) lists supported Node.js versions. CI uses Node.js 24 and PostgreSQL 18.
+Use Rust 1.99 or later, Node.js with npm, OpenSSL, and a running PostgreSQL server. The [package manifest](package.json) lists supported Node.js versions. CI uses Rust 1.100, Node.js 26, and PostgreSQL 19.
 
 1. Clone the project and install its frontend dependencies.
 

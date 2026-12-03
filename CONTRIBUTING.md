@@ -4,7 +4,7 @@ We accept pull requests from forks. Follow the [project coding instructions](AGE
 
 ## Local setup
 
-Use Rust 1.99 or later. CI uses Node.js 24 and PostgreSQL 18. For Node.js 24, use version 24.11 or later.
+Use Rust 1.99 or later. To match CI, use the latest releases of Rust 1.100, Node.js 26, and PostgreSQL 19.
 
 1. Fork the repository and clone your fork.
 2. Run `npm ci` in the repository root.
