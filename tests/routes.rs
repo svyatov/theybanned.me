@@ -18,7 +18,9 @@ async fn the_questionnaire_explains_its_purpose_before_javascript_loads(app: App
         .assert_ok()
         .assert_see_html(r#"<link rel="canonical" href="https://theybanned.me/reports/new">"#)
         .assert_see_html(r#"<meta name="description" content="Submit an anonymous report"#)
-        .assert_see_html("<h1>Report an AI account ban or verification request</h1>");
+        .assert_see_html("<h1>Report an AI account ban or verification request</h1>")
+        .assert_see("Loading questionnaire")
+        .assert_see("Enable JavaScript to complete the questionnaire.");
 }
 
 #[laravel::test]

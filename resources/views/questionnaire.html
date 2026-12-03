@@ -23,6 +23,10 @@
         <main class="questionnaire" id="report" data-turnstile-site-key="{{ site_key }}" data-companies='{{ companies|tojson }}'>
             <h1>Report an AI account ban or verification request</h1>
             <p>Use this questionnaire if a suspension, closure, or verification request still prevents you from using an AI service.</p>
+            <p role="status" class="flex items-center gap-2 text-muted [@media(scripting:none)]:hidden">
+                <span aria-hidden="true" class="size-4 rounded-full border-2 border-line border-t-primary motion-safe:animate-spin"></span>
+                Loading questionnaire…
+            </p>
             <noscript>Enable JavaScript to complete the questionnaire.</noscript>
         </main>
         {% endif %}
