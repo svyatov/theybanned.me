@@ -1,42 +1,69 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# TheyBanned.Me
+
+TheyBanned.Me is a research project that collects anonymous reports from people who have lost access to an AI service.
+
+- If you are still locked out, you can report an account ban, a verification request, or both. Bans include suspensions and closures.
+- Choose Claude, ChatGPT, Gemini, Grok, or Copilot, or enter another provider.
+- Complete the questionnaire in your browser without signing up. You can review and edit your answers before sending them.
+- The questionnaire asks where you lived and where you last used the service. Separate questions cover where your card was issued and where your VPN connection appeared to originate, if applicable.
+
+## Report an incident
+
+[Open the questionnaire](https://theybanned.me/reports/new) and choose the provider that blocked your access. After you submit, the form displays "Report received". The [homepage](https://theybanned.me/) shows the total number of reports.
+
+## Run locally
+
+Use Rust 1.99 or later, Node.js with npm, OpenSSL, and a running PostgreSQL server. The [package manifest](package.json) lists supported Node.js versions. CI uses Node.js 24 and PostgreSQL 18.
+
+1. Clone the project and install its frontend dependencies.
+
+   ```sh
+   git clone https://github.com/svyatov/theybanned.me.git
+   cd theybanned.me
+   npm ci
+   ```
+
+2. Create a development database with a PostgreSQL role that can create databases. This example uses a local server and your system username.
+
+   ```sh
+   createdb theybanned_dev
+   export DATABASE_URL="postgres://$(whoami)@localhost/theybanned_dev"
+   ```
+
+3. In the same shell, generate local secrets, apply the migrations, build the assets, and start the server.
+
+   ```sh
+   export APP_ENV=local
+   export APP_KEY="base64:$(openssl rand -base64 32)"
+   export REPORT_LIMIT_SECRET="$(openssl rand -hex 32)"
+   cargo run -- migrate
+   npm run build
+   cargo run
+   ```
+
+4. In a second terminal, request the homepage. An empty database gives this result.
+
+   ```sh
+   curl -fsS http://localhost:8000/ | grep -o '0 reports received'
+   # 0 reports received
+   ```
+
+Open `http://localhost:8000/reports/new` to try the form. To submit a local report, configure Turnstile for your development hostname. For frontend development with live reload, see [Contributing](CONTRIBUTING.md).
 
 ## Report submission limits
 
-The report form uses the existing Cloudflare Turnstile widget for `theybanned.me`. Set its matching `TURNSTILE_SECRET_KEY` in the server environment and restart the app. For another deployment, configure `TURNSTILE_SITE_KEY` and set `TURNSTILE_HOSTNAMES` to its comma-separated frontend hostnames. Keep local hostnames out of the production list.
+Before serving requests, apply database migrations. For `theybanned.me`, set `TURNSTILE_SECRET_KEY` to the secret for the configured Cloudflare Turnstile widget. For another deployment, also set `TURNSTILE_SITE_KEY` and `TURNSTILE_HOSTNAMES`. The hostname list accepts comma-separated frontend hostnames. Keep local hostnames out of the production list. Restart the app after changing these settings.
 
-Set `REPORT_LIMIT_SECRET` to the output of `openssl rand -hex 32` and use the same value on all application instances. Changing it resets active limits. If a reverse proxy supplies client addresses, set `TRUSTED_PROXIES` to its IP addresses or CIDRs, separated by commas, and configure the proxy to overwrite incoming forwarding headers.
+Generate `REPORT_LIMIT_SECRET` with `openssl rand -hex 32`. Keep the same value across restarts and application instances. Changing it resets active limits.
 
-Run `laravel migrate` before serving requests. Run `laravel schedule:run` every minute in production so the hourly task deletes expired tokens. A successful report blocks new submissions from the same public IP for 24 hours. Expired tokens stop blocking submissions even if cleanup is delayed. The application stores the keyed token and expiry separately from reports. Proxy logs and database backups have their own retention settings.
+If a reverse proxy supplies client addresses, set `TRUSTED_PROXIES` to its comma-separated IP addresses or CIDRs. Configure the proxy to overwrite incoming forwarding headers.
 
-## About Laravel
+A successful report blocks further submissions from the same public IP for 24 hours. The application stores a keyed token and its expiry separately from reports. Run `cargo run -- schedule:run` every minute in production so the hourly cleanup can delete expired tokens. Tokens stop blocking submissions at expiry even if cleanup runs later. Proxy logs and database backups have their own retention settings.
 
-Laravel for Rust is a full-stack web framework built for ambitious applications. We believe building software should be a productive, rewarding experience from day one. Laravel gives you everything you need out of the box by handling the foundational pieces of modern web development, such as:
+## Help and project status
 
-- [Simple, fast routing engine](https://laravel.com/rust/docs/routing).
-- Modern frontends in React or Vue with [Inertia](https://laravel.com/rust/docs/inertia).
-- Expressive [request validation](https://laravel.com/rust/docs/validation).
-- Multiple back-ends for [session](https://laravel.com/rust/docs/session) and [cache](https://laravel.com/rust/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/rust/docs/models).
-- Database agnostic [schema migrations](https://laravel.com/rust/docs/migrations).
-- [Robust background job processing](https://laravel.com/rust/docs/queues).
-- [Concurrent task management](https://laravel.com/rust/docs/tasks).
-- [Durable, fault-tolerant workflows](https://laravel.com/rust/docs/workflows).
-- [Real-time event broadcasting](https://laravel.com/rust/docs/broadcasting).
+TheyBanned.Me is under development. The questionnaire accepts reports. Aggregate charts are planned. Voluntary reports can show how many respondents lost access, but cannot establish the risk of a ban among all users.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Use [GitHub Issues](https://github.com/svyatov/theybanned.me/issues) for questions and bugs. To report a security vulnerability privately, follow the [security policy](SECURITY.md).
 
-## Learning Laravel
-
-Laravel for Rust has extensive and thorough [documentation](https://laravel.com/rust/docs), making it a breeze to get started with the framework. If you're new to Laravel for Rust, start with the [installation guide](https://laravel.com/rust/docs/installation).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-Laravel for Rust is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+[Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [MIT license](LICENSE.md)
