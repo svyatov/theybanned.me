@@ -571,7 +571,11 @@ function Report() {
     const steps = reportSteps(answers);
     const q = steps[step];
     const value = q ? (answers[q.id] ?? '') : '';
+    const screen = saved ? 'saved' : (q?.id ?? 'review');
+    const previousScreen = useRef(screen);
     useEffect(() => {
+        if (previousScreen.current === screen) return;
+        previousScreen.current = screen;
         if (!q && !saved && editedField.current) {
             const button = document.getElementById('edit-' + editedField.current);
             editedField.current = '';
@@ -582,7 +586,7 @@ function Report() {
         }
         title.current?.focus();
         window.scrollTo(0, 0);
-    }, [step, q?.id, saved]);
+    }, [screen, q, saved]);
     function update(id: string, answer: string | string[]) {
         setError('');
         setAnswers((prev) => {
