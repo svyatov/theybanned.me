@@ -4,7 +4,9 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         {% include "favicon.html" %}
-        <title>TheyBanned.Me</title>
+        <title>AI account bans and verification reports | TheyBanned.Me</title>
+        <link rel="canonical" href="https://theybanned.me/">
+        <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"TheyBanned.Me","url":"https://theybanned.me/"}</script>
         <meta name="description" content="Locked out of an AI service? Tell us about your ban or verification request in an anonymous report.">
         <script src="/theme.js"></script>
         {{ vite("resources/css/app.css") }}
@@ -18,7 +20,7 @@
                 <p class="col-span-full mt-5 text-lg md:col-span-3">We’re collecting anonymous reports of account bans and verification requests. If you’re still locked out, tell us what happened.</p>
                 <div class="col-span-full mt-6 flex flex-col flex-wrap items-center gap-x-5 gap-y-3 text-center md:col-span-3 md:flex-row md:text-left">
                     <a class="report-link" href="/reports/new">Report anonymously</a>
-                    <p class="text-sm">We don’t ask for your name or email.<br>No signup. No cookies. No tracking.</p>
+                    <p class="text-sm">We don’t ask for your name or email.<br>No signup required.</p>
                 </div>
             </section>
             <div class="record grid grid-cols-1 gap-6 border-t border-line pt-8 in-data-[theme=dark]:border-t-0 lg:grid-cols-3 lg:gap-8">
@@ -34,7 +36,7 @@
                 <section>
                     <h2 class="text-xl font-medium tracking-tight text-balance">Why trust us</h2>
                     <p>
-                        Your report contains no name, email, account ID, or IP address. We don’t track visitors or set cookies.
+                        Your report contains no name, email, account ID, or IP address. Cloudflare can set a security cookie to detect bots.
                         The entire project is open source. Anyone can <a href="https://github.com/svyatov/theybanned.me">review the code on GitHub</a>.
                     </p>
                 </section>

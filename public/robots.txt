@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /up$
+
+Sitemap: https://theybanned.me/sitemap.xml
