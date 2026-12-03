@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import type { ComponentProps } from 'react';
 import { createRoot } from 'react-dom/client';
 import questionnaire from '../questionnaire.json';
 import countryData from '../countries.json';
@@ -56,6 +57,15 @@ const hints: Record<string, string> = {
     incident_count: 'Enter 1 if this was the first time, 2 if it was the second, and so on.',
     reason: 'If the company listed several reasons, choose the main one.',
 };
+function InputField({ label, ...inputProps }: { label: string } & ComponentProps<'input'>) {
+    return (
+        <label className="field">
+            {label}
+            <input {...inputProps} />
+        </label>
+    );
+}
+
 function CountryPicker({
     value,
     multiple,
@@ -926,41 +936,35 @@ function Report() {
                     );
                 })}
                 {q.id === 'company' && value === 'Another company' && (
-                    <label className="field">
-                        Company name
-                        <input
-                            maxLength={120}
-                            value={answers.company_name ?? ''}
-                            onChange={(e) => update('company_name', e.target.value)}
-                        />
-                    </label>
+                    <InputField
+                        label="Company name"
+                        maxLength={120}
+                        value={answers.company_name ?? ''}
+                        onChange={(e) => update('company_name', e.target.value)}
+                    />
                 )}
                 {q.kind === 'count' && (
-                    <label className="field">
-                        Number of incidents
-                        <input
-                            type="number"
-                            inputMode="numeric"
-                            required
-                            min={1}
-                            max={Number.MAX_SAFE_INTEGER}
-                            step={1}
-                            value={value}
-                            onChange={(e) => update(q.id, e.target.value)}
-                        />
-                    </label>
+                    <InputField
+                        label="Number of incidents"
+                        type="number"
+                        inputMode="numeric"
+                        required
+                        min={1}
+                        max={Number.MAX_SAFE_INTEGER}
+                        step={1}
+                        value={value}
+                        onChange={(e) => update(q.id, e.target.value)}
+                    />
                 )}
                 {q.kind === 'month' && (
-                    <label className="field">
-                        Month and year
-                        <input
-                            type="month"
-                            required
-                            max={new Date().toISOString().slice(0, 7)}
-                            value={value}
-                            onChange={(e) => update(q.id, e.target.value)}
-                        />
-                    </label>
+                    <InputField
+                        label="Month and year"
+                        type="month"
+                        required
+                        max={new Date().toISOString().slice(0, 7)}
+                        value={value}
+                        onChange={(e) => update(q.id, e.target.value)}
+                    />
                 )}
                 {q.kind === 'location' && (
                     <>

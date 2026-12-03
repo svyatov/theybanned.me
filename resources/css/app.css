@@ -35,8 +35,11 @@
     --brand-mask: url('../../public/icon.svg') center / contain no-repeat;
     @apply scheme-light-dark bg-paper font-sans text-ink accent-primary;
 }
-:focus-visible {
+@utility focus-ring {
     @apply outline-3 outline-offset-3 outline-primary;
+}
+:focus-visible {
+    @apply focus-ring;
 }
 
 @layer components {
@@ -77,7 +80,7 @@
         @apply text-paper;
     }
     .theme-control:has(:focus-visible)::before {
-        @apply outline-3 outline-offset-3 outline-primary;
+        @apply focus-ring;
     }
     @media (forced-colors: active) {
         .theme-control::after {
@@ -91,6 +94,9 @@
 
     .home p {
         @apply leading-relaxed text-muted;
+    }
+    .record h2 {
+        @apply text-xl font-medium tracking-tight text-balance;
     }
     .record p {
         @apply mt-2.5 max-w-[67ch];
