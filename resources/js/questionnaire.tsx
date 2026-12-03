@@ -3,7 +3,6 @@ import { createRoot } from 'react-dom/client';
 import questionnaire from '../questionnaire.json';
 import countryData from '../countries.json';
 import { HumanVerification } from './turnstile';
-import '../css/questionnaire.css';
 
 type Answers = Record<string, string | string[]>;
 const root = document.getElementById('report')!;
@@ -103,9 +102,9 @@ function CountryPicker({
     const summary = selected.map((code) => countryNames.get(code)).join(', ');
     const placeholder = multiple ? 'Select countries or territories' : 'Select a country or territory';
     return (
-        <div className="country-picker">
+        <div className="relative my-4">
             <label htmlFor={listId + '-input'}>{multiple ? 'Countries or territories' : 'Country or territory'}</label>
-            <div className={multiple ? 'country-control country-tags' : 'country-control'}>
+            <div className={multiple ? 'country-control country-tags relative' : 'country-control relative'}>
                 {multiple &&
                     selected.map((code) => (
                         <button
@@ -171,10 +170,13 @@ function CountryPicker({
                         }
                     }}
                 />
-                <span aria-hidden="true" className="country-chevron" />
+                <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-[40%] right-4 size-2 rotate-45 border-r-[1.5px] border-b-[1.5px]"
+                />
             </div>
             {open && (
-                <div className="country-menu">
+                <div className="country-menu mt-1 rounded-md border border-line bg-paper p-1">
                     <ul
                         id={listId}
                         role="listbox"
@@ -799,23 +801,26 @@ function Report() {
                 <h1 ref={title} tabIndex={-1}>
                     Review your report
                 </h1>
-                <p>Check your answers before submitting.</p>
+                <p className="mt-0 text-muted">Check your answers before submitting.</p>
                 {storageNotice}
                 {Object.entries(sections).map(([section, fields]) => (
-                    <section key={section}>
-                        <h2>{section}</h2>
+                    <section className="mt-8" key={section}>
+                        <h2 className="border-b-2 border-line pb-2 text-xl font-semibold tracking-tight">{section}</h2>
                         <dl>
                             {Object.entries(fields).map(([id, label]) => {
                                 const index = steps.findIndex((item) => item.id === id);
                                 if (index < 0) return null;
                                 return (
-                                    <div className="review-row" key={id}>
-                                        <dt>{label}</dt>
-                                        <dd>
+                                    <div
+                                        className="relative border-b border-line py-2 pr-14 sm:grid sm:grid-cols-3 sm:items-baseline sm:gap-4 sm:py-1 sm:pr-0"
+                                        key={id}
+                                    >
+                                        <dt className="text-sm text-muted">{label}</dt>
+                                        <dd className="flex items-baseline justify-between gap-3 font-semibold wrap-anywhere sm:col-span-2">
                                             <span>{display(id)}</span>
                                             <button
                                                 type="button"
-                                                className="edit"
+                                                className="min-h-11 min-w-11 rounded-md text-sm font-medium text-primary underline underline-offset-3 hover:bg-wash max-sm:absolute max-sm:top-1/2 max-sm:right-0 max-sm:-translate-y-1/2"
                                                 id={'edit-' + id}
                                                 disabled={busy}
                                                 aria-label={'Edit ' + label.toLowerCase()}
@@ -834,11 +839,14 @@ function Report() {
                     </section>
                 ))}
                 {error && <p role="alert">{error}</p>}
-                <nav className="review-actions" aria-label="Report actions">
+                <nav
+                    className="mx-auto mt-6 grid w-full max-w-[300px] gap-3 grid-cols-[auto_1fr]"
+                    aria-label="Report actions"
+                >
                     <button className="back" disabled={busy} onClick={previousQuestion}>
                         Back
                     </button>
-                    <div className="review-challenge">
+                    <div className="col-span-full row-start-1 text-center [&>div]:leading-none">
                         <HumanVerification
                             key={verificationAttempt}
                             siteKey={root.dataset.turnstileSiteKey ?? ''}
@@ -867,16 +875,18 @@ function Report() {
                 next();
             }}
         >
-            <small>Account incident · Question {step + 1}</small>
+            <small className="text-sm text-muted">Account incident · Question {step + 1}</small>
             {storageNotice}
             <progress aria-label="Questionnaire progress" value={step + 1} max={steps.length + (answers.vpn ? 0 : 2)} />
             <h1 id="question" tabIndex={-1} ref={title}>
                 {q.question}
             </h1>
-            {hints[q.id] && <p className="hint">{hints[q.id]}</p>}
-            {q.id.startsWith('document_country_') && <p className="hint">{answers[q.id.replace('country', 'type')]}</p>}
+            {hints[q.id] && <p className="text-muted">{hints[q.id]}</p>}
+            {q.id.startsWith('document_country_') && (
+                <p className="text-muted">{answers[q.id.replace('country', 'type')]}</p>
+            )}
             {q.maxSelections && (
-                <p className="hint">Choose up to {q.maxSelections}. To change a choice, uncheck it first.</p>
+                <p className="text-muted">Choose up to {q.maxSelections}. To change a choice, uncheck it first.</p>
             )}
             <div role="group" aria-labelledby="question" key={q.id}>
                 {q.choices?.map((label) => {
@@ -968,7 +978,7 @@ function Report() {
                 )}
             </div>
             {error && <p role="alert">{error}</p>}
-            <nav>
+            <nav className="mt-6 flex gap-3">
                 {!editing && step > 0 && (
                     <button type="button" className="back" onClick={previousQuestion}>
                         Back

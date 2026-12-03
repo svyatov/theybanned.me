@@ -7,32 +7,32 @@
         <title>TheyBanned.Me</title>
         <meta name="description" content="Locked out of an AI service? Tell us about your ban or verification request in an anonymous report.">
         <script src="/theme.js"></script>
-        <link rel="stylesheet" href="/site-nav.css">
-        <link rel="stylesheet" href="/home.css">
+        {{ vite("resources/css/app.css") }}
     </head>
-    <body>
+    <body class="home @container min-h-dvh">
         {% include "site-nav.html" %}
-        <main>
-            <section class="notice" aria-labelledby="invitation">
-                <h1 id="invitation">Locked out of an AI service?</h1>
-                <p class="intro">We’re collecting anonymous reports of account bans and verification requests. If you’re still locked out, tell us what happened.</p>
-                <div class="invitation">
+        <main class="page-frame pb-16">
+            <section class="notice relative isolate grid grid-cols-4 items-center gap-x-4 py-12 sm:py-16 lg:py-20" aria-labelledby="invitation">
+                <h1 class="col-span-3 text-4xl font-medium tracking-tight text-balance md:text-6xl" id="invitation">Locked out of an AI service?</h1>
+                <span class="home-mark col-start-4 row-start-1 aspect-square w-full max-w-16 justify-self-center md:row-span-3 md:max-w-56" aria-hidden="true"></span>
+                <p class="col-span-full mt-5 text-lg md:col-span-3">We’re collecting anonymous reports of account bans and verification requests. If you’re still locked out, tell us what happened.</p>
+                <div class="col-span-full mt-6 flex flex-col flex-wrap items-center gap-x-5 gap-y-3 text-center md:col-span-3 md:flex-row md:text-left">
                     <a class="report-link" href="/reports/new">Report anonymously</a>
-                    <p>We don’t ask for your name or email.<br>No signup. No cookies. No tracking.</p>
+                    <p class="text-sm">We don’t ask for your name or email.<br>No signup. No cookies. No tracking.</p>
                 </div>
             </section>
-            <div class="record">
+            <div class="record grid grid-cols-1 gap-6 border-t border-line pt-8 lg:grid-cols-3 lg:gap-8">
                 <section>
-                    <h2>How your report helps</h2>
+                    <h2 class="text-xl font-medium tracking-tight text-balance">How your report helps</h2>
                     <p>Your report helps others see which services people are having trouble with. We plan to share charts and trends based on the reports we receive.</p>
-                    <p class="report-count">{{ report_count }} {% if report_count == 1 %}report{% else %}reports{% endif %} received</p>
+                    <p class="mt-3 text-sm tabular-nums">{{ report_count }} {% if report_count == 1 %}report{% else %}reports{% endif %} received</p>
                 </section>
                 <section>
-                    <h2>What we ask</h2>
+                    <h2 class="text-xl font-medium tracking-tight text-balance">What we ask</h2>
                     <p>Which service blocked you, and what happened? We ask which country you were in and whether you used a VPN. If relevant, we ask which country issued your payment card or what type of ID you used. You can review your answers before you send them.</p>
                 </section>
                 <section>
-                    <h2>Why trust us</h2>
+                    <h2 class="text-xl font-medium tracking-tight text-balance">Why trust us</h2>
                     <p>
                         Your report contains no name, email, account ID, or IP address. We don’t track visitors or set cookies.
                         The entire project is open source. Anyone can <a href="https://github.com/svyatov/theybanned.me">review the code on GitHub</a>.

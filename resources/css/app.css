@@ -1,7 +1,136 @@
-@import 'tailwindcss';
-
+@import 'tailwindcss' source(none);
+@import './questionnaire.css';
+@source '../views';
 @source '../js';
 
-@source not '../../src';
-@source not '../../storage';
-@source not '../../target';
+@theme {
+    --color-paper: light-dark(#fafafc, #17181b);
+    --color-ink: light-dark(#202126, #f1f1f4);
+    --color-muted: light-dark(#55565f, #b8b9c0);
+    --color-primary: light-dark(#272727, #e8e8e8);
+    --color-on-primary: light-dark(#fff, #151619);
+    --color-hover: light-dark(#414141, #ffffff);
+    --color-wash: light-dark(#ededed, #303030);
+    --color-line: light-dark(#d7d7dd, #404148);
+    --color-field-line: light-dark(#85858f, #85858f);
+    --color-error: light-dark(#962c33, #ffa6a6);
+}
+
+:root {
+    --home-dark-paper: #101113;
+    --home-dark-muted: #bdbdc3;
+    --home-dark-header: #151618;
+    --home-dark-divider: #2d2e32;
+    --home-dark-hero: linear-gradient(117deg, #202124 5%, #28292d 60%, #1a1b1e);
+    --home-mark: linear-gradient(
+        145deg,
+        light-dark(#97989d, #b7b8bc),
+        #616267 40%,
+        light-dark(#85868b, #3a3b40) 60%,
+        light-dark(#64656a, #96979b)
+    );
+    --home-dark-action: linear-gradient(#fafafa, #d9d9dc);
+    --home-dark-action-shadow: 0 3px 8px #0004;
+    --home-dark-action-pressed: #cdcdcf;
+    --brand-mask: url('../../public/icon.svg') center / contain no-repeat;
+    @apply scheme-light-dark bg-paper font-sans text-ink accent-primary;
+}
+:focus-visible {
+    @apply outline-3 outline-offset-3 outline-primary;
+}
+
+@layer components {
+    .page-frame {
+        @apply mx-auto max-w-5xl px-4 sm:px-6;
+    }
+    .brand::before {
+        content: '';
+        @apply size-7 bg-current;
+        mask: var(--brand-mask);
+    }
+    @container (max-width: 11rem) {
+        .brand::before {
+            display: none;
+        }
+    }
+    .theme-control::before,
+    .theme-control::after {
+        content: '';
+        @apply pointer-events-none absolute rounded-full;
+    }
+    .theme-control::before {
+        @apply inset-x-[-2px] inset-y-1.5 border border-line bg-wash;
+    }
+    .theme-control::after {
+        @apply left-0 h-6.5 w-8 bg-ink;
+    }
+    .theme-control:has(:checked)::after {
+        @apply left-1/2;
+    }
+    .theme-control svg {
+        @apply pointer-events-none relative z-1 w-4 fill-none stroke-current stroke-[1.7];
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+    .theme-control input:not(:checked) + svg,
+    .theme-control input:checked ~ svg:last-child {
+        @apply text-paper;
+    }
+    .theme-control:has(:focus-visible)::before {
+        @apply outline-3 outline-offset-3 outline-primary;
+    }
+    @media (forced-colors: active) {
+        .theme-control::after {
+            background: Highlight;
+        }
+        .theme-control input:not(:checked) + svg,
+        .theme-control input:checked ~ svg:last-child {
+            color: HighlightText;
+        }
+    }
+
+    .home p {
+        @apply leading-relaxed text-muted;
+    }
+    .record p {
+        @apply mt-2.5 max-w-[67ch];
+    }
+    .record a {
+        @apply text-primary underline underline-offset-3;
+    }
+    .report-link {
+        @apply inline-block max-w-full rounded-md bg-primary px-5 py-3 font-semibold text-on-primary hover:bg-hover;
+    }
+    .home-mark {
+        background: var(--home-mark);
+        mask: var(--brand-mask);
+    }
+    [data-theme='dark'] .home {
+        @apply bg-[var(--home-dark-paper)];
+        --color-muted: var(--home-dark-muted);
+    }
+    [data-theme='dark'] .home header {
+        background: var(--home-dark-header);
+        border-color: var(--home-dark-divider);
+    }
+    [data-theme='dark'] .notice::before {
+        content: '';
+        @apply absolute inset-y-0 -z-1;
+        inset-inline: calc(50% - 50cqw);
+        background: var(--home-dark-hero);
+    }
+    [data-theme='dark'] .report-link {
+        background: var(--home-dark-action);
+        box-shadow: var(--home-dark-action-shadow);
+    }
+    [data-theme='dark'] .report-link:hover {
+        @apply bg-hover;
+        background-image: none;
+    }
+    [data-theme='dark'] .report-link:active {
+        background: var(--home-dark-action-pressed);
+    }
+    [data-theme='dark'] .record {
+        @apply border-t-0;
+    }
+}

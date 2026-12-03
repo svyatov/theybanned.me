@@ -15,14 +15,15 @@ colors:
 typography:
   display:
     fontFamily: "system-ui, sans-serif"
-    fontSize: "clamp(2.5rem, 4.6vw, 3.8rem)"
+    fontSize: "text-4xl md:text-6xl"
     fontWeight: 500
-    lineHeight: 1.04
+    lineHeight: "Tailwind default"
   headline:
     fontFamily: "system-ui, sans-serif"
-    fontSize: "clamp(2rem, 4vw, 2.65rem)"
-    lineHeight: 1.12
-    letterSpacing: "-0.035em"
+    fontSize: "text-3xl md:text-4xl"
+    fontWeight: 600
+    lineHeight: "Tailwind default"
+    letterSpacing: "-0.025em"
   body:
     fontFamily: "system-ui, sans-serif"
     fontSize: "100%"
@@ -43,13 +44,13 @@ components:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
     rounded: "{rounded.control}"
-    padding: "13px 18px"
+    padding: "12px 16px"
     typography: "{typography.action}"
   button-back:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.primary}"
     rounded: "{rounded.control}"
-    padding: "13px 18px"
+    padding: "12px 16px"
   button-edit:
     textColor: "{colors.primary}"
   choice-row:
@@ -72,7 +73,7 @@ The homepage puts one anonymous reporting action beside the privacy promise. The
 
 ## Colors
 
-Use the shared palette from `public/site-nav.css`. Each color pairs its light and dark values in that order. Monochrome contrast marks actions, focus and progress. Reserve red for errors. The navbar switch overrides the device preference on both pages.
+Use the shared palette from `resources/css/app.css`. Each color pairs its light and dark values in that order. Monochrome contrast marks actions, focus and progress. Reserve red for errors. The navbar switch overrides the device preference on both pages.
 
 The homepage uses the shared `--home-mark` gradient for the crossed-account symbol. Its `--home-dark-*` tokens define the darker page and header, the hero gradient, secondary text, and the raised report button. The button uses the shared hover color.
 
@@ -84,7 +85,7 @@ The navbar pairs the crossed-account mark with a compact semibold wordmark in sy
 
 ## Layout
 
-The navbar and homepage share a centered 64rem frame. Below the invitation, three equal columns explain the research, questions, and privacy practices. They stack at 52rem. A compact report count follows the research purpose. Questionnaire steps use a 600px column with 24px side padding. Review expands to 760px.
+The navbar and homepage share a centered 64rem frame. Below the invitation, three equal columns explain the research, questions, and privacy practices. They stack below 64rem. A compact report count follows the research purpose. Questionnaire steps use a 36rem column with 24px side padding. Review expands to 48rem. At 40rem and above, each review label takes one grid column and its answer takes two.
 
 ## Components
 
