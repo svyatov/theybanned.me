@@ -1,6 +1,6 @@
 @layer components {
     .questionnaire {
-        @apply mx-auto max-w-xl px-6 py-8 sm:py-12 lg:py-16 has-[.report-review]:max-w-3xl;
+        @apply mx-auto w-full max-w-xl px-6 py-8 sm:py-12 lg:py-16 has-[.report-review]:max-w-3xl;
     }
     .questionnaire h1 {
         @apply mb-6 text-3xl font-semibold tracking-tight md:text-4xl;

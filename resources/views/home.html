@@ -9,9 +9,9 @@
         <script src="/theme.js"></script>
         {{ vite("resources/css/app.css") }}
     </head>
-    <body class="home @container min-h-dvh">
+    <body class="home @container flex min-h-dvh flex-col">
         {% include "site-nav.html" %}
-        <main class="page-frame pb-16">
+        <main class="page-frame w-full pb-16">
             <section class="notice relative isolate grid grid-cols-4 items-center gap-x-4 py-12 sm:py-16 lg:py-20" aria-labelledby="invitation">
                 <h1 class="col-span-3 text-4xl font-medium tracking-tight text-balance md:text-6xl" id="invitation">Locked out of an AI service?</h1>
                 <span class="home-mark col-start-4 row-start-1 aspect-square w-full max-w-16 justify-self-center md:row-span-3 md:max-w-56" aria-hidden="true"></span>
@@ -40,5 +40,6 @@
                 </section>
             </div>
         </main>
+        {% include "site-footer.html" %}
     </body>
 </html>

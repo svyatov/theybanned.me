@@ -9,7 +9,7 @@
         {{ vite_react_refresh() }}
         {{ vite("resources/css/app.css", "resources/js/questionnaire.tsx") }}
     </head>
-    <body>
+    <body class="flex min-h-dvh flex-col">
         {% include "site-nav.html" %}
         {% if seconds %}
         <main class="questionnaire" data-wait-seconds="{{ seconds }}">
@@ -20,5 +20,6 @@
         {% else %}
         <main class="questionnaire" id="report" data-turnstile-site-key="{{ site_key }}" data-companies='{{ companies|tojson }}'><noscript>Enable JavaScript to complete the questionnaire.</noscript></main>
         {% endif %}
+        {% include "site-footer.html" %}
     </body>
 </html>
