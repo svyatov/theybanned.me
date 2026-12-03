@@ -2,9 +2,9 @@
     font:
         100%/1.5 system-ui,
         sans-serif;
-    color: #172437;
-    background: white;
-    accent-color: #2354af;
+    color: var(--ink);
+    background: var(--paper);
+    accent-color: var(--color-primary);
 }
 * {
     box-sizing: border-box;
@@ -25,7 +25,7 @@ h1 {
 }
 small,
 .hint {
-    color: #405674;
+    color: var(--muted);
 }
 progress {
     display: block;
@@ -33,33 +33,33 @@ progress {
     height: 5px;
     margin: 10px 0 36px;
     border: 0;
-    background: #e6ebf1;
+    background: var(--line);
 }
 progress::-webkit-progress-bar {
-    background: #e6ebf1;
+    background: var(--line);
 }
 progress::-webkit-progress-value {
-    background: #2354af;
+    background: var(--color-primary);
 }
 .choice {
     display: flex;
     align-items: center;
     gap: 12px;
     padding: 13px 16px;
-    border: 1px solid #bfcbda;
+    border: 1px solid var(--line);
     border-radius: 8px;
     margin: 8px 0;
     cursor: pointer;
 }
 .choice:hover {
-    background: #f7f9fc;
+    background: var(--wash);
 }
 .choice:has(:checked) {
-    border-color: #2354af;
-    background: #f0f5ff;
+    border-color: var(--color-primary);
+    background: var(--wash);
 }
-input[type='radio'],
-input[type='checkbox'] {
+main input[type='radio'],
+main input[type='checkbox'] {
     height: 18px;
     width: 18px;
     flex-shrink: 0;
@@ -74,8 +74,8 @@ input[type='checkbox'] {
     font: inherit;
     width: 100%;
     padding: 10px;
-    border: 1px solid #8596ae;
-    background: white;
+    border: 1px solid var(--field-line);
+    background: var(--paper);
     color: inherit;
     border-radius: 6px;
     margin-top: 5px;
@@ -92,24 +92,24 @@ main nav {
 .primary,
 .back {
     padding: 13px 18px;
-    border: 1px solid #2354af;
+    border: 1px solid var(--color-primary);
     border-radius: 8px;
     font-weight: 600;
 }
 .primary {
     flex: 1;
-    background: #2354af;
-    color: white;
+    background: var(--color-primary);
+    color: var(--on-primary);
 }
 .back {
-    background: white;
-    color: #2354af;
+    background: var(--paper);
+    color: var(--color-primary);
 }
 .primary:hover {
-    background: #183e88;
+    background: var(--hover);
 }
 :focus-visible {
-    outline: 3px solid #3268cc;
+    outline: 3px solid var(--color-primary);
     outline-offset: 3px;
 }
 button:disabled {
@@ -124,7 +124,7 @@ main:has(.report-review) {
 }
 .report-review > p:first-of-type {
     margin-top: 0;
-    color: #405674;
+    color: var(--muted);
 }
 .report-review section {
     margin-top: 32px;
@@ -132,7 +132,7 @@ main:has(.report-review) {
 .report-review h2 {
     margin: 0;
     padding-bottom: 8px;
-    border-bottom: 2px solid #bfcbda;
+    border-bottom: 2px solid var(--line);
     font-size: 1.2rem;
     letter-spacing: -0.02em;
 }
@@ -145,10 +145,10 @@ main:has(.report-review) {
     align-items: baseline;
     column-gap: 16px;
     padding: 3px 0;
-    border-bottom: 1px solid #d9dfe7;
+    border-bottom: 1px solid var(--line);
 }
 .review-row dt {
-    color: #405674;
+    color: var(--muted);
     font-size: 0.94rem;
 }
 .review-row dd {
@@ -163,7 +163,7 @@ main:has(.report-review) {
 .edit {
     background: none;
     border: 0;
-    color: #2354af;
+    color: var(--color-primary);
     text-decoration: underline;
     min-width: 44px;
     min-height: 44px;
@@ -173,7 +173,7 @@ main:has(.report-review) {
     border-radius: 6px;
 }
 .edit:hover {
-    background: #f0f5ff;
+    background: var(--wash);
 }
 @media (max-width: 36rem) {
     .review-row {
@@ -189,7 +189,7 @@ main:has(.report-review) {
     }
 }
 [role='alert'] {
-    color: #9d202f;
+    color: var(--error);
 }
 .country-picker {
     position: relative;
@@ -205,11 +205,11 @@ main:has(.report-review) {
     gap: 5px;
     padding: 5px 30px 5px 6px;
     margin-top: 5px;
-    border: 1px solid #8596ae;
+    border: 1px solid var(--field-line);
     border-radius: 6px;
 }
 .country-tags:focus-within {
-    outline: 3px solid #3268cc;
+    outline: 3px solid var(--color-primary);
     outline-offset: 3px;
 }
 .country-control.country-tags input {
@@ -228,14 +228,14 @@ main:has(.report-review) {
     max-width: 100%;
     overflow-wrap: anywhere;
     text-align: left;
-    border: 1px solid #bfcbda;
+    border: 1px solid var(--line);
     border-radius: 5px;
     padding: 3px 8px;
-    color: #183e88;
-    background: #f0f5ff;
+    color: var(--color-primary);
+    background: var(--wash);
 }
 .country-tag:hover {
-    border-color: #2354af;
+    border-color: var(--color-primary);
 }
 .country-control input {
     padding-right: 38px;
@@ -258,9 +258,9 @@ main:has(.report-review) {
 .country-menu {
     position: relative;
     margin-top: 5px;
-    border: 1px solid #bfcbda;
+    border: 1px solid var(--line);
     border-radius: 6px;
-    background: white;
+    background: var(--paper);
     padding: 4px;
 }
 .country-menu ul {
@@ -280,10 +280,10 @@ main:has(.report-review) {
 }
 .country-menu li.active,
 .country-menu li:hover {
-    background: #f0f5ff;
+    background: var(--wash);
 }
 .country-menu [aria-selected='true'] {
-    color: #183e88;
+    color: var(--color-primary);
     font-weight: 600;
 }
 .country-menu p {

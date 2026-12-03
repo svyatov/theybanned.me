@@ -16,6 +16,17 @@ fn report() -> Value {
 }
 
 #[laravel::test]
+async fn homepage_counts_completed_reports_after_five_minutes(app: Application) {
+    use laravel::prelude::*;
+
+    app.get("/").await.assert_see("0 reports received");
+    app.post("/reports").json(report()).await.assert_created();
+    app.get("/").await.assert_see("0 reports received");
+    app.travel(5.minutes());
+    app.get("/").await.assert_see("1 report received");
+}
+
+#[laravel::test]
 async fn hidden_or_unknown_answers_cannot_replace_required_answers(app: Application) {
     for (required, unexpected, value) in [
         ("card_country", "vpn_country", json!("CA")),

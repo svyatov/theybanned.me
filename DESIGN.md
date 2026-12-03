@@ -1,17 +1,23 @@
 ---
 name: TheyBanned.Me
-description: A single-column survey system for reporting account incidents.
+description: A community reporting homepage and questionnaire with light and dark themes.
 colors:
-  primary: "#2354af"
-  primary-hover: "#183e88"
-  selected-fill: "#f0f5ff"
-  paper: "#ffffff"
-  ink: "#172437"
-  secondary-text: "#405674"
-  choice-border: "#bfcbda"
-  focus: "#3268cc"
-  error: "#9d202f"
+  paper: "light-dark(#fafafc, #17181b)"
+  ink: "light-dark(#202126, #f1f1f4)"
+  muted: "light-dark(#55565f, #b8b9c0)"
+  primary: "light-dark(#272727, #e8e8e8)"
+  on-primary: "light-dark(#fff, #151619)"
+  hover: "light-dark(#414141, #ffffff)"
+  wash: "light-dark(#ededed, #303030)"
+  line: "light-dark(#d7d7dd, #404148)"
+  field-line: "light-dark(#85858f, #85858f)"
+  error: "light-dark(#962c33, #ffa6a6)"
 typography:
+  display:
+    fontFamily: "system-ui, sans-serif"
+    fontSize: "clamp(2.5rem, 4.6vw, 3.8rem)"
+    fontWeight: 500
+    lineHeight: 1.04
   headline:
     fontFamily: "system-ui, sans-serif"
     fontSize: "clamp(2rem, 4vw, 2.65rem)"
@@ -35,7 +41,7 @@ spacing:
 components:
   button-primary:
     backgroundColor: "{colors.primary}"
-    textColor: "{colors.paper}"
+    textColor: "{colors.on-primary}"
     rounded: "{rounded.control}"
     padding: "13px 18px"
     typography: "{typography.action}"
@@ -46,7 +52,6 @@ components:
     padding: "13px 18px"
   button-edit:
     textColor: "{colors.primary}"
-    padding: "8px"
   choice-row:
     rounded: "{rounded.control}"
     padding: "13px 16px"
@@ -63,51 +68,28 @@ components:
 
 ## Overview
 
-**Creative North Star: "Standard survey"**
-
-The page gives each question a clear reading order. The respondent sees the task, its possible answers, and the action that moves the report forward.
-
-White space separates groups. Blue carries interaction and progress; the question remains the strongest text on the page.
-
-**Key Characteristics:**
-
-- One readable column at phone and desktop widths.
-- Native selection controls in full-width labeled rows.
-- A single filled action button at the end of each step.
+The homepage puts one anonymous reporting action beside the privacy promise. The questionnaire guides the respondent through one question at a time.
 
 ## Colors
 
-Use survey blue for progress, checked controls, links that edit an answer, and the primary action. Give selected rows a pale blue background. Dark ink carries questions and answers; slate text carries hints and progress labels. Reserve red for errors that include a recovery instruction.
+Use the shared palette from `public/site-nav.css`. Each color pairs its light and dark values in that order. Monochrome contrast marks actions, focus and progress. Reserve red for errors. The navbar switch overrides the device preference on both pages.
 
 **The Selection Rule.** Show a native checked indicator and change the row border and background together.
 
 ## Typography
 
-The system sans-serif keeps form text legible at the browser's base size. The heading scales with viewport width and uses tight leading so longer questions wrap as a unit. Semibold buttons and review labels distinguish actions and questions from the respondent's answers.
+The navbar pairs the crossed-account mark with a compact semibold wordmark in system sans-serif. Medium-weight sans-serif headings lead the homepage. System sans-serif also carries instructions, questionnaire headings and controls.
 
 ## Layout
 
-Center the main column within a 600px border box, including 24px side padding. The header has its own wider alignment. Use the same vertical order across viewport sizes. The primary button fills the available navigation width alongside Back when present.
-
-## Elevation & Depth
-
-Controls sit directly on white. Thin borders define their edges. Hover and checked states change the fill. The layout uses no shadows.
-
-## Shapes
-
-Use gently rounded rectangles around inputs, answer rows and action buttons. Preserve the familiar round radio and square checkbox shapes inside each row.
+The navbar and homepage share a centered 64rem frame. Below the invitation, three equal columns explain the research, questions, and privacy practices. They stack at 52rem. A compact report count follows the research purpose. Questionnaire steps use a 600px column with 24px side padding. Review expands to 760px.
 
 ## Components
 
-- **Answer row.** The entire label selects the native control. Single choice uses a radio button; multiple choice uses checkboxes.
-- **Text and search fields.** Place the label above the full-width input. Search filters a country list; the selected country is the answer.
-- **Progress.** A thin horizontal bar spans the question column. Its accessible name identifies questionnaire progress.
-- **Navigation.** A filled primary button advances or submits. An outlined Back button returns to the previous question. Underlined Edit controls connect each reviewed answer to its question.
+The entire answer row selects its radio button or checkbox. The progress bar spans the question column. A filled button advances or submits the form. Back returns to the previous question and Edit opens a reviewed answer.
 
 ## Do's and Don'ts
 
-- Keep the native checked indicator visible inside a selected row.
 - Keep keyboard focus visible on controls.
 - Let long questions and answers wrap.
 - Don't put each question inside a raised panel.
-- Don't use the error color to indicate ordinary selection.

@@ -1,5 +1,15 @@
 use laravel::Application;
 use laravel::foundation::ApplicationBuilder;
+use laravel::prelude::*;
+use laravel::{cache, db};
+
+async fn homepage() -> laravel::Result<laravel::view::View> {
+    let report_count = cache::remember("reports:count", 5.minutes(), async || {
+        db::table("reports").count().await
+    })
+    .await?;
+    Ok(view("home", data! { report_count => report_count }))
+}
 
 pub fn configure() -> ApplicationBuilder {
     Application::configure()
@@ -18,7 +28,7 @@ pub fn configure() -> ApplicationBuilder {
                 .routes(|route| {
                     route.get("/reports/new", crate::reports::create);
                     route.post("/reports", crate::reports::store);
-                    route.view("/", "home");
+                    route.get("/", homepage);
                 })
                 .health("/up");
         })

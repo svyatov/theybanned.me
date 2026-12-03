@@ -5,21 +5,40 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         {% include "favicon.html" %}
         <title>TheyBanned.Me</title>
+        <meta name="description" content="Locked out of an AI service? Tell us about your ban or verification request in an anonymous report.">
+        <script src="/theme.js"></script>
         <link rel="stylesheet" href="/site-nav.css">
-        <style>
-            body {
-                margin: 0;
-                min-height: 100vh;
-                min-height: 100dvh;
-                display: grid;
-                grid-template-rows: auto 1fr;
-                font-family: system-ui, sans-serif;
-            }
-            main { place-self: center; }
-        </style>
+        <link rel="stylesheet" href="/home.css">
     </head>
     <body>
         {% include "site-nav.html" %}
-        <main><h1>TheyBanned.Me</h1><a href="/reports/new">Report an account lockout</a></main>
+        <main>
+            <section class="notice" aria-labelledby="invitation">
+                <h1 id="invitation">Locked out of an AI service?</h1>
+                <p class="intro">We’re collecting anonymous reports of account bans and verification requests. If you’re still locked out, tell us what happened.</p>
+                <div class="invitation">
+                    <a class="report-link" href="/reports/new">Report anonymously</a>
+                    <p>We don’t ask for your name or email.<br>No signup. No cookies. No tracking.</p>
+                </div>
+            </section>
+            <div class="record">
+                <section>
+                    <h2>How your report helps</h2>
+                    <p>Your report helps others see which services people are having trouble with. We plan to share charts and trends based on the reports we receive.</p>
+                    <p class="report-count">{{ report_count }} {% if report_count == 1 %}report{% else %}reports{% endif %} received</p>
+                </section>
+                <section>
+                    <h2>What we ask</h2>
+                    <p>Which service blocked you, and what happened? We ask which country you were in and whether you used a VPN. If relevant, we ask which country issued your payment card or what type of ID you used. You can review your answers before you send them.</p>
+                </section>
+                <section>
+                    <h2>Why trust us</h2>
+                    <p>
+                        Your report contains no name, email, account ID, or IP address. We don’t track visitors or set cookies.
+                        The entire project is open source. Anyone can <a href="https://github.com/svyatov/theybanned.me">review the code on GitHub</a>.
+                    </p>
+                </section>
+            </div>
+        </main>
     </body>
 </html>

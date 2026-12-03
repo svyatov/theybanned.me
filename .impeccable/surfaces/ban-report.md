@@ -1,8 +1,8 @@
 ---
 version: 1
 slug: "ban-report"
-primary_target: "ban-report"
-related_targets: ["resources/js/questionnaire.tsx","resources/css/questionnaire.css","route:/reports/new"]
+primary_target: "resources/js/questionnaire.tsx"
+related_targets: ["resources/views/questionnaire.html","resources/css/questionnaire.css","route:/reports/new"]
 ---
 
 # Ban-report questionnaire
@@ -13,7 +13,7 @@ related_targets: ["resources/js/questionnaire.tsx","resources/css/questionnaire.
 
 **THESIS:** Keep attention on the current question. Present one decision at a time, with a separate review screen for checking the complete account.
 
-**OWN-WORLD:** White page, dark text, blue progress and selection, rounded answer outlines. Google Forms and Microsoft Forms are the quality references for recognizable survey controls.
+**OWN-WORLD:** The questionnaire shares the homepage’s light and dark themes. Monochrome contrast marks progress and selection. Rounded answer outlines enclose native controls.
 
 **STORY:** Select the company, describe the incident and account, enter the relevant countries, and answer the VPN question. From review, edit an answer or submit. Confirm only after saving.
 

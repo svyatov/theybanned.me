@@ -1,11 +1,12 @@
 use laravel::testing::prelude::*;
 
 #[laravel::test]
-async fn the_homepage_serves_the_site_name_without_a_session(app: Application) {
+async fn the_homepage_invites_anonymous_reports_without_a_session(app: Application) {
     app.get("/")
         .await
         .assert_ok()
-        .assert_see_html("<h1>TheyBanned.Me</h1>")
+        .assert_see("Locked out of an AI service?")
+        .assert_see_html("<a class=\"report-link\" href=\"/reports/new\">Report anonymously</a>")
         .assert_header_missing("set-cookie");
 }
 
