@@ -74,6 +74,8 @@ The homepage puts one anonymous reporting action beside the privacy promise. The
 
 Use the shared palette from `public/site-nav.css`. Each color pairs its light and dark values in that order. Monochrome contrast marks actions, focus and progress. Reserve red for errors. The navbar switch overrides the device preference on both pages.
 
+The homepage uses the shared `--home-mark` gradient for the crossed-account symbol. Its `--home-dark-*` tokens define the darker page and header, the hero gradient, secondary text, and the raised report button. The button uses the shared hover color.
+
 **The Selection Rule.** Show a native checked indicator and change the row border and background together.
 
 ## Typography
