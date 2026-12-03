@@ -233,12 +233,7 @@
                 "section": "colors"
             }
         ],
-        "dos": [
-            "Keep keyboard focus visible on controls.",
-            "Let long questions and answers wrap."
-        ],
-        "donts": [
-            "Don't put each question inside a raised panel."
-        ]
+        "dos": ["Keep keyboard focus visible on controls.", "Let long questions and answers wrap."],
+        "donts": ["Don't put each question inside a raised panel."]
     }
 }

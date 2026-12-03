@@ -15,7 +15,13 @@
     --home-dark-header: #151618;
     --home-dark-divider: #2d2e32;
     --home-dark-hero: linear-gradient(117deg, #202124 5%, #28292d 60%, #1a1b1e);
-    --home-mark: linear-gradient(145deg, light-dark(#97989d, #b7b8bc), #616267 40%, light-dark(#85868b, #3a3b40) 60%, light-dark(#64656a, #96979b));
+    --home-mark: linear-gradient(
+        145deg,
+        light-dark(#97989d, #b7b8bc),
+        #616267 40%,
+        light-dark(#85868b, #3a3b40) 60%,
+        light-dark(#64656a, #96979b)
+    );
     --home-dark-action: linear-gradient(#fafafa, #d9d9dc);
     --home-dark-action-shadow: 0 3px 8px #0004;
     --home-dark-action-pressed: #cdcdcf;
@@ -23,17 +29,23 @@
     color: var(--ink);
     font-family: system-ui, sans-serif;
 }
-header { container-type: inline-size; border-bottom: 1px solid var(--line); }
+header {
+    container-type: inline-size;
+    border-bottom: 1px solid var(--line);
+}
 .site-nav {
     max-width: 64rem;
     margin: auto;
-    padding: .65rem min(1.5rem, 6vw);
+    padding: 0.65rem min(1.5rem, 6vw);
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: .25rem 1rem;
+    gap: 0.25rem 1rem;
 }
-.site-nav a { color: var(--color-primary); text-underline-offset: .2em; }
+.site-nav a {
+    color: var(--color-primary);
+    text-underline-offset: 0.2em;
+}
 .site-nav .brand {
     display: inline-flex;
     align-items: center;
@@ -42,20 +54,24 @@ header { container-type: inline-size; border-bottom: 1px solid var(--line); }
     overflow-wrap: anywhere;
     margin-right: auto;
     color: var(--ink);
-    gap: .55rem;
-    font: 670 1.16rem/1 system-ui, sans-serif;
-    letter-spacing: -.035em;
+    gap: 0.55rem;
+    font:
+        670 1.16rem/1 system-ui,
+        sans-serif;
+    letter-spacing: -0.035em;
     text-decoration: none;
 }
 .site-nav .brand::before {
-    content: "";
+    content: '';
     width: 1.65rem;
     height: 1.65rem;
     background: currentColor;
     mask: url('/icon.svg') center / contain no-repeat;
 }
 @container (max-width: 11rem) {
-    .site-nav .brand::before { display: none; }
+    .site-nav .brand::before {
+        display: none;
+    }
 }
 .theme-control {
     position: relative;
@@ -66,7 +82,9 @@ header { container-type: inline-size; border-bottom: 1px solid var(--line); }
     color: var(--muted);
     cursor: pointer;
 }
-.theme-control[hidden] { display: none; }
+.theme-control[hidden] {
+    display: none;
+}
 .theme-control input {
     position: absolute;
     inset: 0;
@@ -76,15 +94,27 @@ header { container-type: inline-size; border-bottom: 1px solid var(--line); }
     opacity: 0;
     cursor: pointer;
 }
-.theme-control::before, .theme-control::after {
-    content: "";
+.theme-control::before,
+.theme-control::after {
+    content: '';
     position: absolute;
     pointer-events: none;
     border-radius: 2rem;
 }
-.theme-control::before { inset: 6px -2px; background: var(--wash); border: 1px solid var(--line); }
-.theme-control::after { left: 0; width: 2rem; height: 26px; background: var(--ink); }
-.theme-control:has(:checked)::after { left: 50%; }
+.theme-control::before {
+    inset: 6px -2px;
+    background: var(--wash);
+    border: 1px solid var(--line);
+}
+.theme-control::after {
+    left: 0;
+    width: 2rem;
+    height: 26px;
+    background: var(--ink);
+}
+.theme-control:has(:checked)::after {
+    left: 50%;
+}
 .theme-control svg {
     position: relative;
     z-index: 1;
@@ -96,10 +126,24 @@ header { container-type: inline-size; border-bottom: 1px solid var(--line); }
     stroke-linecap: round;
     stroke-linejoin: round;
 }
-.theme-control input:not(:checked) + svg, .theme-control input:checked ~ svg:last-child { color: var(--paper); }
-.theme-control:has(:focus-visible)::before { outline: 3px solid var(--color-primary); outline-offset: 3px; }
-:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 3px; }
+.theme-control input:not(:checked) + svg,
+.theme-control input:checked ~ svg:last-child {
+    color: var(--paper);
+}
+.theme-control:has(:focus-visible)::before {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+}
+:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+}
 @media (forced-colors: active) {
-    .theme-control::after { background: Highlight; }
-    .theme-control input:not(:checked) + svg, .theme-control input:checked ~ svg:last-child { color: HighlightText; }
+    .theme-control::after {
+        background: Highlight;
+    }
+    .theme-control input:not(:checked) + svg,
+    .theme-control input:checked ~ svg:last-child {
+        color: HighlightText;
+    }
 }

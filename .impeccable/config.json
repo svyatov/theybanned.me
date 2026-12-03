@@ -1,18 +1,16 @@
 {
-  "buildPath": "code",
-  "detector": {
-    "ignoreRules": [],
-    "ignoreFiles": [],
-    "ignoreValues": [
-      {
-        "rule": "flat-type-hierarchy",
-        "value": "*",
-        "files": [
-          "resources/views/home.html"
-        ],
-        "createdAt": "2026-12-03T01:00:06.613Z",
-        "reason": "Browser measurements: heading to intro ratio 2.84 at 375px and 3.96 at 1440px, both above 1.25."
-      }
-    ]
-  }
+    "buildPath": "code",
+    "detector": {
+        "ignoreRules": [],
+        "ignoreFiles": [],
+        "ignoreValues": [
+            {
+                "rule": "flat-type-hierarchy",
+                "value": "*",
+                "files": ["resources/views/home.html"],
+                "createdAt": "2026-12-03T01:00:06.613Z",
+                "reason": "Browser measurements: heading to intro ratio 2.84 at 375px and 3.96 at 1440px, both above 1.25."
+            }
+        ]
+    }
 }
