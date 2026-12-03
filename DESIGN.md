@@ -55,7 +55,7 @@ components:
     textColor: "{colors.primary}"
   choice-row:
     rounded: "{rounded.control}"
-    padding: "13px 16px"
+    padding: "12px 16px"
   text-field:
     rounded: "{rounded.field}"
     padding: "10px"
@@ -67,32 +67,15 @@ components:
 
 # Design System: TheyBanned.Me
 
-## Overview
-
-The homepage puts one anonymous reporting action beside the privacy promise. The questionnaire guides the respondent through one question at a time.
-
-## Colors
-
-Use the shared palette from `resources/css/app.css`. Each color pairs its light and dark values in that order. Monochrome contrast marks actions, focus and progress. Reserve red for errors. The navbar switch overrides the device preference on both pages.
-
-The homepage uses the shared `--home-mark` gradient for the crossed-account symbol. Its `--home-dark-*` tokens define the darker page and header, the hero gradient, secondary text, and the raised report button. The button uses the shared hover color.
-
-**The Selection Rule.** Show a native checked indicator and change the row border and background together.
-
-## Typography
-
-The navbar pairs the crossed-account mark with a compact semibold wordmark in system sans-serif. Medium-weight sans-serif headings lead the homepage. System sans-serif also carries instructions, questionnaire headings and controls.
-
-## Layout
-
-The navbar and homepage share a centered 64rem frame. Below the invitation, three equal columns explain the research, questions, and privacy practices. They stack below 64rem. A compact report count follows the research purpose. Questionnaire steps use a 36rem column with 24px side padding. Review expands to 48rem. At 40rem and above, each review label takes one grid column and its answer takes two.
-
-## Components
-
-The entire answer row selects its radio button or checkbox. The progress bar spans the question column. A filled button advances or submits the form. Back returns to the previous question and Edit opens a reviewed answer.
-
-## Do's and Don'ts
-
-- Keep keyboard focus visible on controls.
-- Let long questions and answers wrap.
+<!-- impeccable:design-map -->
+Name: TheyBanned.Me
+Colors: primary: primary light-dark(#272727, #e8e8e8); neutral: paper light-dark(#fafafc, #17181b); error: error light-dark(#962c33, #ffa6a6); primary: hover light-dark(#414141, #ffffff) (+6 more in the sidecar)
+Fonts: system-ui (display, headline, body, action)
+Spacing: row 8px, gap 12px, inset 16px, group 24px
+Radius: field 6px, control 8px
+Rules:
+- The Selection Rule. Show a native checked indicator and change the row border and background together.
+Don't:
 - Don't put each question inside a raised panel.
+Map: resources/css/app.css
+Full: .impeccable/design-full.md (read a section when you need its detail)
