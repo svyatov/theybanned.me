@@ -76,7 +76,7 @@ fn protect_locations(locations: &mut Vec<Location>) {
     let incomplete = locations.iter().any(|l| !complete(l));
     suppress_ranking(locations, |l| l.reports, false);
     // Leave one full-sized breakdown in the undisclosed pool so that subtracting
-    // every published action row from a period total cannot isolate a small cell.
+    // every published action row from its all-time total cannot isolate a small cell.
     let buffer = incomplete.then(|| locations.iter().rposition(&complete)).flatten();
     for (i, location) in locations.iter_mut().enumerate() {
         if !complete(location) || Some(i) == buffer {

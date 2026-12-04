@@ -215,7 +215,7 @@ async fn insert_report(
     let access = selected("access");
     let purposes = selected("purpose");
 
-    // Both child inserts read only the newly inserted parent. A retry yields zero rows.
+    // A submission key conflict leaves both child tables untouched.
     db::query!(
         tx,
         "WITH report AS (
