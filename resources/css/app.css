@@ -87,8 +87,8 @@
         }
     }
 
-    .source-link {
-        @apply inline-flex min-h-11 items-center text-sm text-muted underline-offset-4 hover:text-ink hover:underline max-sm:hidden;
+    .site-link {
+        @apply inline-flex min-h-11 items-center;
     }
     .studio-frame {
         @apply mx-auto w-full max-w-[73rem] border-line sm:border-x;

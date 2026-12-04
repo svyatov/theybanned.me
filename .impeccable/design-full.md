@@ -91,6 +91,8 @@ The navbar and homepage share a centered 73rem frame. Each information row pairs
 
 ## Components
 
+Use `.site-link` on header and footer navigation links, for example `<a class="site-link" href="/findings">Findings</a>`. It vertically centers the label in a target at least 2.75rem tall. Set typography and link decoration in the template.
+
 For a findings table with one row of column labels, use the template macro `{{ column_headers(["Company", "Reports"]) }}` after the optional caption. Pass the labels in column order. The macro gives each header `scope="col"`.
 
 Use `ChoiceRow` for single-choice and multiple-choice answers. For example, `<ChoiceRow type="radio" name="company" label={company} checked={selected === company} onChange={() => select(company)} />`. The visible label selects the native input. For checkboxes, pass `disabled` when a selection limit prevents another choice.
