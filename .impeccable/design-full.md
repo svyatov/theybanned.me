@@ -85,6 +85,8 @@ Self-hosted Geist sets the wordmark, display type, body and controls. Use weight
 
 ## Layout
 
+Public views extend `resources/views/layout.html`, which provides the theme, stylesheet, navigation and footer. Put the page title, canonical URL and description in `metadata`, and its `main` landmark in `content`. Use `body_classes` for page-specific classes and `assets` for additional scripts. The findings template uses `{{ super() }}` to keep the shared stylesheet when it adds charts.
+
 The navbar and homepage share a centered 73rem frame. Each information row pairs its heading with a reading column. The columns stack below 40rem. Questionnaire steps use a 36rem column with 24px side padding. Review expands to 48rem. At 40rem and above, each review label takes one grid column and its answer takes two.
 
 ## Components

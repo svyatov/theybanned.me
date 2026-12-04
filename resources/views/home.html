@@ -1,19 +1,15 @@
-<!doctype html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        {% include "favicon.html" %}
-        <title>AI account bans and verification reports | TheyBanned.Me</title>
-        <link rel="canonical" href="https://theybanned.me/">
-        <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"TheyBanned.Me","url":"https://theybanned.me/"}</script>
-        <meta name="description" content="Locked out of an AI service? Tell us about your ban or verification request in an anonymous report.">
-        <meta name="color-scheme" content="light dark">
-        <script src="/theme.js"></script>
-        {{ vite("resources/css/app.css") }}
-    </head>
-    <body class="home @container flex min-h-dvh flex-col">
-        {% include "site-nav.html" %}
+{% extends "layout.html" %}
+
+{% block metadata %}
+    <title>AI account bans and verification reports | TheyBanned.Me</title>
+    <link rel="canonical" href="https://theybanned.me/">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"TheyBanned.Me","url":"https://theybanned.me/"}</script>
+    <meta name="description" content="Locked out of an AI service? Tell us about your ban or verification request in an anonymous report.">
+{% endblock %}
+
+{% block body_classes %}home @container {% endblock %}
+
+{% block content %}
         <main class="studio-frame">
             <section class="notice" aria-labelledby="invitation">
                 <h1 id="invitation">Locked out of an AI service?</h1>
@@ -45,6 +41,4 @@
                 </section>
             </div>
         </main>
-        {% include "site-footer.html" %}
-    </body>
-</html>
+{% endblock %}

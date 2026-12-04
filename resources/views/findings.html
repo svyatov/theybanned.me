@@ -1,19 +1,19 @@
-<!doctype html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        {% include "favicon.html" %}
-        <title>What are people reporting? | TheyBanned.Me</title>
-        <link rel="canonical" href="https://theybanned.me/findings">
-        <meta name="description" content="Explore anonymous reports of AI account suspensions by company and access restrictions by location.">
-        <meta name="color-scheme" content="light dark">
-        <script src="/theme.js"></script>
-        {{ vite("resources/css/app.css") }}
-        {% if companies or locations or travel or age %}{{ vite("resources/js/findings.ts") }}{% endif %}
-    </head>
-    <body class="@container flex min-h-dvh flex-col">
-        {% include "site-nav.html" %}
+{% extends "layout.html" %}
+
+{% block metadata %}
+    <title>What are people reporting? | TheyBanned.Me</title>
+    <link rel="canonical" href="https://theybanned.me/findings">
+    <meta name="description" content="Explore anonymous reports of AI account suspensions by company and access restrictions by location.">
+{% endblock %}
+
+{% block assets %}
+    {{ super() }}
+    {% if companies or locations or travel or age %}{{ vite("resources/js/findings.ts") }}{% endif %}
+{% endblock %}
+
+{% block body_classes %}@container {% endblock %}
+
+{% block content %}
         <main class="research page-frame w-full py-10 sm:py-16">
             {% if not (companies or locations or appeals or travel or age) %}
             <h1 class="text-4xl font-semibold tracking-tight sm:text-6xl">Still gathering reports</h1>
@@ -141,6 +141,4 @@
                 "Account age at incident", ["", "Under 1 month", "1 to 4 months", "5 to 7 months", "8 to 11 months", "12 months or more"], age) }}
             {% endif %}
         </main>
-        {% include "site-footer.html" %}
-    </body>
-</html>
+{% endblock %}

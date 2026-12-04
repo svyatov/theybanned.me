@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        {% include "favicon.html" %}
+        {% block metadata %}{% endblock %}
+        <meta name="color-scheme" content="light dark">
+        <script src="/theme.js"></script>
+        {% block assets %}{{ vite("resources/css/app.css") }}{% endblock %}
+    </head>
+    <body class="{% block body_classes %}{% endblock %}flex min-h-dvh flex-col">
+        {% include "site-nav.html" %}
+        {% block content %}{% endblock %}
+        {% include "site-footer.html" %}
+    </body>
+</html>
