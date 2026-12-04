@@ -22,8 +22,6 @@ const countries = Object.entries(countryData)
     .map(([code, { name }]) => ({ code, name }))
     .sort((a, b) => a.name.localeCompare(b.name));
 const countryNames = new Map(countries.map(({ code, name }) => [code, name]));
-const forgotten = 'I don’t remember';
-const unknown = 'I don’t know';
 const reviewSections = {
     'Account incident': {
         company: 'Company',
@@ -254,131 +252,12 @@ function loadDraft(): Draft {
             ) &&
             Number.isInteger(draft.step) &&
             draft.step >= 0 &&
-            ['', 'same', 'different', 'unknown'].includes(draft.locationMode) &&
+            ['', 'same', 'different'].includes(draft.locationMode) &&
             typeof draft.editing === 'boolean'
         ) {
-            delete draft.answers.citizenship;
-            if (draft.answers.company && draft.answers.company !== 'Another company') {
-                const listed = companies.find(
-                    ({ id, name }) => String(id) === draft.answers.company || name === draft.answers.company,
-                );
-                if (listed) draft.answers.company = String(listed.id);
-                else {
-                    delete draft.answers.company;
-                    draft.step = 0;
-                }
-            }
-            for (const field of Object.keys(draft.answers)) {
-                if (/^document_(type|country)_\d+$/.test(field) && !field.endsWith('_1')) delete draft.answers[field];
-            }
-            if (
-                draft.answers.action &&
-                !questions.find((q) => q.id === 'action')?.choices?.includes(draft.answers.action)
-            ) {
-                delete draft.answers.action;
-            }
-            if (['Refund pending', 'No refund received', 'Nothing yet'].includes(draft.answers.refund))
-                draft.answers.refund = 'No refund';
-            if (draft.answers.incident_month === forgotten) {
-                delete draft.answers.incident_month;
-                const monthStep = questions.findIndex((q) => q.id === 'incident_month');
-                if (draft.step > monthStep) {
-                    draft.step = monthStep;
-                    draft.editing = true;
-                }
-            }
-            if (!accountSuspended(draft.answers.action)) {
-                delete draft.answers.reason;
-                delete draft.answers.appeal;
-            }
-            if (Array.isArray(draft.answers.reason) && draft.answers.reason.length > 1) {
-                delete draft.answers.reason;
-                const reasonStep = questions.findIndex((q) => q.id === 'reason');
-                if (draft.step > reasonStep) {
-                    draft.step = reasonStep;
-                    draft.editing = true;
-                }
-            }
-            const age = draft.answers.account_age;
-            if (age === 'Less than 1 month') draft.answers.account_age = '< 1 month';
-            else if (age === '1 year or more') draft.answers.account_age = '12+ months';
-            else if (typeof age === 'string' && /^(?:~ )?(?:[1-9]|10|11) months?$/.test(age)) {
-                const months = Number.parseInt(age.replace('~ ', ''), 10);
-                draft.answers.account_age = months <= 4 ? '1–4 months' : months <= 7 ? '5–7 months' : '8–11 months';
-            } else if (age === forgotten) {
-                delete draft.answers.account_age;
-                const ageStep = questions.findIndex((q) => q.id === 'account_age');
-                if (draft.step > ageStep) {
-                    draft.step = ageStep;
-                    draft.editing = true;
-                }
-            }
-            const priceStep = questions.findIndex((q) => q.id === 'price');
-            if (typeof draft.answers.price === 'string') draft.answers.price = draft.answers.price.replace(/^~ /, '≈ ');
-            if (draft.answers.price === '$500 or more') draft.answers.price = '$300+';
-            if (draft.answers.price && !questions[priceStep].choices?.includes(draft.answers.price)) {
-                delete draft.answers.price;
-                if (draft.step > priceStep) {
-                    draft.step = priceStep;
-                    draft.editing = true;
-                }
-            }
-            if (
-                !hasSubscription(draft.answers.price) ||
-                !questions.find((q) => q.id === 'refund')?.choices?.includes(draft.answers.refund)
-            ) {
-                delete draft.answers.refund;
-            }
-            const access = draft.answers.access;
-            if (access !== undefined) {
-                const accessStep = questions.findIndex((q) => q.id === 'access');
-                const previous: string[] = Array.isArray(access) ? access : [access];
-                const retained = previous.filter((method) => questions[accessStep].choices?.includes(method));
-                draft.answers.access = retained;
-                if (retained.length !== previous.length) {
-                    if (draft.step > accessStep) {
-                        draft.step = accessStep;
-                        draft.editing = true;
-                    }
-                }
-            }
-            if (typeof draft.answers.purpose === 'string') {
-                draft.answers.purpose = draft.answers.purpose ? [draft.answers.purpose] : [];
-            }
-            if (
-                'limits' in draft.answers ||
-                'weekly_limit_frequency' in draft.answers ||
-                draft.answers.weekly_limit_count_4_weeks === unknown
-            ) {
-                delete draft.answers.limits;
-                delete draft.answers.weekly_limit_frequency;
-                delete draft.answers.weekly_limit_count_4_weeks;
-                const limitStep = questions.findIndex((q) => q.id === 'weekly_limit_count_4_weeks');
-                if (draft.step > limitStep) {
-                    draft.step = limitStep;
-                    draft.editing = true;
-                }
-            }
-            const count = draft.answers.weekly_limit_count_4_weeks;
-            if (count === '0' || count === '1') draft.answers.weekly_limit_count_4_weeks = '0-1';
-            else if (count === '2' || count === '3') draft.answers.weekly_limit_count_4_weeks = '2-3';
-            else if (count === '4 or more') draft.answers.weekly_limit_count_4_weeks = '4+';
-            if (draft.locationMode === 'unknown' || draft.answers.location === forgotten) {
-                delete draft.answers.location;
-                draft.locationMode = '';
-                const locationStep = questions.findIndex((q) => q.id === 'location');
-                if (draft.step > locationStep) {
-                    draft.step = locationStep;
-                    draft.editing = true;
-                }
-            }
-            if (draft.answers.vpn_country === unknown) {
-                delete draft.answers.vpn_country;
-                const vpnCountryStep = questions.findIndex((q) => q.id === 'vpn_country');
-                if (draft.answers.vpn === 'Yes' && draft.step > vpnCountryStep) {
-                    draft.step = vpnCountryStep;
-                    draft.editing = true;
-                }
+            const company = draft.answers.company;
+            if (company && company !== 'Another company' && !companies.some(({ id }) => String(id) === company)) {
+                delete draft.answers.company;
             }
             return draft;
         }
