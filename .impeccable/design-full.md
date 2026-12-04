@@ -91,6 +91,8 @@ The navbar and homepage share a centered 73rem frame. Each information row pairs
 
 ## Components
 
+For a findings table with one row of column labels, use the template macro `{{ column_headers(["Company", "Reports"]) }}` after the optional caption. Pass the labels in column order. The macro gives each header `scope="col"`.
+
 The entire answer row selects its radio button or checkbox. The progress bar spans the question column. A filled button advances or submits the form. Back returns to the previous question and Edit opens a reviewed answer.
 
 Use `InputField` for a questionnaire answer entered in a single native input, for example `<InputField label="Company name" maxLength={120} />`. It associates the visible label with the control. Pass the input type, value, validation attributes, and change handler as native input props.
