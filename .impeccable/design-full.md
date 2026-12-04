@@ -87,7 +87,7 @@ Self-hosted Geist sets the wordmark, display type, body and controls. Use weight
 
 Public views extend `resources/views/layout.html`, which provides the theme, stylesheet, navigation and footer. Put the page title, canonical URL and description in `metadata`, and its `main` landmark in `content`. Use `body_classes` for page-specific classes and `assets` for additional scripts. The findings template uses `{{ super() }}` to keep the shared stylesheet when it adds charts.
 
-The navbar and homepage share a centered 73rem frame. Each information row pairs its heading with a reading column. The columns stack below 40rem. Questionnaire steps use a 36rem column with 24px side padding. Review expands to 48rem. At 40rem and above, each review label takes one grid column and its answer takes two.
+Use `max-w-page` for the shared 73rem page width. The header, footer, and findings use the padded `.page-frame`. The homepage uses `.studio-frame` for its bordered layout. Each information row pairs its heading with a reading column. The columns stack below 40rem. Questionnaire steps use a 36rem column with 24px side padding. Review expands to 48rem. At 40rem and above, each review label takes one grid column and its answer takes two.
 
 ## Components
 
@@ -101,7 +101,7 @@ Use `ChoiceRow` for single-choice and multiple-choice answers. For example, `<Ch
 
 The progress bar spans the question column. A filled button advances or submits the form. Back returns to the previous question and Edit opens a reviewed answer.
 
-Use `<a class="report-link" href="/reports/new">Report anonymously</a>` to open the questionnaire and `<button className="primary">Continue</button>` to advance it. Both use the shared primary colors, hover state, semibold label, and vertical padding. The link supplies its arrow and the button fills the available space. Use `rounded-control` (0.5rem) for these actions, Back, and selectable answer rows.
+Use `<a class="report-link" href="/reports/new">Report anonymously</a>` to open the questionnaire and `<button className="primary">Continue</button>` to advance it. These actions and the `.back` button share an 8px corner radius, 12px vertical padding, and a semibold label. The link and primary button also share their fill and hover colors. The link supplies its arrow and the primary button fills the available space. Selectable answer rows use the same `rounded-control` radius.
 
 Use `InputField` for a questionnaire answer entered in a single native input, for example `<InputField label="Company name" maxLength={120} />`. It associates the visible label with the control. Pass the input type, value, validation attributes, and change handler as native input props.
 

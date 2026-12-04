@@ -54,7 +54,7 @@
         @apply flex-1;
     }
     .back {
-        @apply rounded-control bg-paper py-3 font-semibold text-primary;
+        @apply bg-paper text-primary;
     }
 
     .report-review h1 {

@@ -11,6 +11,7 @@
 }
 
 @theme {
+    --container-page: 73rem;
     --radius-field: 0.375rem;
     --radius-control: 0.5rem;
     --font-sans: Geist, 'Helvetica Neue', sans-serif;
@@ -39,7 +40,7 @@
 
 @layer components {
     .page-frame {
-        @apply mx-auto max-w-[73rem] px-5 sm:px-7;
+        @apply mx-auto max-w-page px-5 sm:px-7;
     }
     .brand::before {
         content: '';
@@ -91,7 +92,7 @@
         @apply inline-flex min-h-11 items-center;
     }
     .studio-frame {
-        @apply mx-auto w-full max-w-[73rem] border-line sm:border-x;
+        @apply mx-auto w-full max-w-page border-line sm:border-x;
     }
     .notice {
         @apply px-5 text-center;
@@ -109,8 +110,13 @@
         @apply mx-auto mt-6 max-w-[38rem] text-lg leading-relaxed text-pretty text-muted sm:text-xl;
     }
     .report-link,
+    .primary,
+    .back {
+        @apply rounded-control py-3 font-semibold;
+    }
+    .report-link,
     .primary {
-        @apply rounded-control bg-primary py-3 font-semibold text-on-primary hover:bg-hover;
+        @apply bg-primary text-on-primary hover:bg-hover;
     }
     .report-link {
         @apply mt-7 inline-flex min-h-12 items-center gap-4 px-5;
