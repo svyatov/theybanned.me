@@ -45,12 +45,24 @@ async fn verification_is_required_before_saving_or_claiming_the_limit(app: Appli
 }
 
 #[laravel::test]
-async fn homepage_counts_a_report_immediately_after_submission(app: Application) {
+async fn homepage_updates_the_cached_count_at_one_hundred(app: Application) -> laravel::Result<()> {
     let _verification = verified_widget();
-
-    app.get("/").await.assert_see("0 reports received");
+    laravel::db::query!(
+        "INSERT INTO reports (submission_key, company_id, location, residence, incident_month, incident_count,
+         action, account_age, price, weekly_limit_count_4_weeks, card_used, vpn)
+         SELECT gen_random_uuid(), (SELECT min(id) FROM companies), 'AM', 'AM', '2026-02-01', 1,
+                1, 1, 1, 1, false, false FROM generate_series(1,99)"
+    )
+    .insert()
+    .await?;
+    app.get("/").await.assert_see_html("&lt; 100 reports received");
     app.post("/reports").json(report()).await.assert_created();
-    app.get("/").await.assert_see("1 report received");
+    app.get("/")
+        .await
+        .assert_see_html("100+ reports received")
+        .assert_see_html(r#"<a href="/findings">Explore findings</a>"#)
+        .assert_dont_see("100 reports received");
+    Ok(())
 }
 
 #[laravel::test]

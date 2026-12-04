@@ -17,6 +17,13 @@
                 "files": ["resources/css/app.css"],
                 "createdAt": "2026-12-03T14:32:08.091Z",
                 "reason": "Design selection: the approved Monochrome Studio preview uses Geist, matching the requested Vercel reference."
+            },
+            {
+                "rule": "flat-type-hierarchy",
+                "value": "*",
+                "files": ["resources/views/findings.html"],
+                "createdAt": "2026-12-04T17:19:41.553Z",
+                "reason": "Codex verified computed heading sizes of 36px and 24px on mobile, 60px and 24px on desktop, with 16px body text."
             }
         ]
     }

@@ -62,7 +62,7 @@ A successful report blocks further submissions from the same public IP for 24 ho
 
 ## Help and project status
 
-TheyBanned.Me is under development. The questionnaire accepts reports. Aggregate charts are planned. Voluntary reports can show how many respondents lost access, but cannot establish the risk of a ban among all users.
+The findings page includes reports from all incident dates. New reports and changes to company verification appear on the next page load. Charts omit small groups and can withhold additional rows when totals would reveal a hidden count.
 
 Use [GitHub Issues](https://github.com/svyatov/theybanned.me/issues) for questions and bugs. To report a security vulnerability privately, follow the [security policy](SECURITY.md).
 

@@ -146,6 +146,99 @@
     .record a {
         @apply text-primary underline underline-offset-4;
     }
+    .findings-table {
+        @apply w-full table-fixed border-collapse text-left tabular-nums;
+    }
+    .findings-table th,
+    .findings-table td {
+        @apply border-t border-line px-2 py-2;
+    }
+    .findings-table th[scope='row'] {
+        @apply font-medium;
+    }
+    .findings-table th:nth-child(2) {
+        @apply text-right;
+    }
+    .findings-table td.breakdown {
+        @apply border-0 pt-0;
+    }
+    .bar-value {
+        @apply grid grid-cols-[1fr_4ch] items-center gap-2 text-right;
+    }
+    .bar-value svg {
+        @apply h-3 w-full;
+    }
+    .research {
+        --chart-accent: var(--color-ink);
+    }
+    .research-lead,
+    .research-section {
+        @apply grid items-start gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16;
+    }
+    .research-section {
+        @apply mt-10 border-t border-line pt-8 lg:mt-16 lg:pt-12;
+    }
+    .research-section h2 {
+        @apply max-w-lg text-3xl font-semibold tracking-tight text-balance lg:text-4xl;
+    }
+    .research-section p {
+        @apply mt-3 max-w-prose text-muted;
+    }
+    .company-figure {
+        @apply min-w-0 border-t-4 bg-wash p-5 sm:p-8;
+        border-color: var(--chart-accent);
+    }
+    .company-figure .bar-value svg {
+        color: var(--chart-accent);
+    }
+    .appeal-matrix {
+        @apply w-full table-fixed border-separate border-spacing-1 text-center text-sm tabular-nums;
+    }
+    .appeal-matrix th:first-child {
+        @apply text-left;
+    }
+    .appeal-matrix th {
+        @apply py-2 leading-tight font-medium;
+    }
+    .appeal-matrix td {
+        @apply h-20;
+        background: color-mix(in srgb, var(--chart-accent) min(40%, calc(var(--share) * 0.55)), var(--color-paper));
+        color: light-dark(black, white);
+    }
+    .appeal-matrix strong,
+    .percentage {
+        @apply block text-xl font-semibold tracking-tight sm:text-3xl;
+    }
+    .appeal-matrix small {
+        @apply mt-1 block text-xs;
+    }
+    .research-section td:has(.percentage) {
+        @apply text-right;
+    }
+    .dot-field {
+        @apply mb-2 ml-auto block max-w-52;
+    }
+    .dot-field svg {
+        @apply w-full;
+    }
+    .action-strip {
+        @apply mb-3 flex h-6 gap-px;
+    }
+    .action-strip span:nth-child(1),
+    .action-key[data-action='1'] {
+        background: var(--chart-accent);
+    }
+    .action-strip span:nth-child(2),
+    .action-key[data-action='2'] {
+        background: var(--color-field-line);
+    }
+    .action-strip span:nth-child(3),
+    .action-key[data-action='3'] {
+        background: var(--color-line);
+    }
+    .action-key {
+        @apply mr-2 inline-block size-2.5;
+    }
 }
 
 ::selection {
