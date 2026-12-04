@@ -57,6 +57,10 @@ const hints: Record<string, string> = {
     incident_count: 'Enter 1 if this was the first time, 2 if it was the second, and so on.',
     reason: 'If the company listed several reasons, choose the main one.',
 };
+function StepHeading(props: Pick<ComponentProps<'h1'>, 'ref' | 'id' | 'children'>) {
+    return <h1 {...props} tabIndex={-1} />;
+}
+
 function InputField({ label, ...inputProps }: { label: string } & ComponentProps<'input'>) {
     return (
         <label className="field">
@@ -803,9 +807,7 @@ function Report() {
     if (saved)
         return (
             <>
-                <h1 ref={title} tabIndex={-1}>
-                    Report received
-                </h1>
+                <StepHeading ref={title}>Report received</StepHeading>
                 <p>Your responses have been saved. Thank you for contributing to the research.</p>
                 <a href="/">Return to TheyBanned.Me</a>
             </>
@@ -821,9 +823,7 @@ function Report() {
         }
         return (
             <div className="report-review">
-                <h1 ref={title} tabIndex={-1}>
-                    Review your report
-                </h1>
+                <StepHeading ref={title}>Review your report</StepHeading>
                 <p className="mt-0 text-muted">Check your answers before submitting.</p>
                 {storageNotice}
                 {Object.entries(sections).map(([section, fields]) => (
@@ -893,9 +893,9 @@ function Report() {
             <small className="text-sm text-muted">Account incident · Question {step + 1}</small>
             {storageNotice}
             <progress aria-label="Questionnaire progress" value={step + 1} max={steps.length + (answers.vpn ? 0 : 2)} />
-            <h1 id="question" tabIndex={-1} ref={title}>
+            <StepHeading id="question" ref={title}>
                 {q.question}
-            </h1>
+            </StepHeading>
             {hints[q.id] && <p className="text-muted">{hints[q.id]}</p>}
             {q.id.startsWith('document_country_') && (
                 <p className="text-muted">{answers[q.id.replace('country', 'type')]}</p>

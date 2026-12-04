@@ -91,6 +91,8 @@ The navbar and homepage share a centered 73rem frame. Each information row pairs
 
 ## Components
 
+Use `StepHeading` for the questionnaire, review and receipt titles. Pass the heading ref so navigation can focus the new title. On a question screen, `<StepHeading id="question" ref={title}>{q.question}</StepHeading>` also labels the answer group.
+
 Use `.site-link` on header and footer navigation links, for example `<a class="site-link" href="/findings">Findings</a>`. It vertically centers the label in a target at least 2.75rem tall. Set typography and link decoration in the template.
 
 For a findings table with one row of column labels, use the template macro `{{ column_headers(["Company", "Reports"]) }}` after the optional caption. Pass the labels in column order. The macro gives each header `scope="col"`.
