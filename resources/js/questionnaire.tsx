@@ -66,6 +66,15 @@ function InputField({ label, ...inputProps }: { label: string } & ComponentProps
     );
 }
 
+function ChoiceRow({ label, ...inputProps }: ComponentProps<'input'> & { type: 'radio' | 'checkbox'; label: string }) {
+    return (
+        <label className="choice">
+            <input {...inputProps} />
+            {label}
+        </label>
+    );
+}
+
 function CountryPicker({
     value,
     multiple,
@@ -186,7 +195,7 @@ function CountryPicker({
                 />
             </div>
             {open && (
-                <div className="country-menu mt-1 rounded-md border border-line bg-paper p-1">
+                <div className="country-menu mt-1 rounded-field border border-line bg-paper p-1">
                     <ul
                         id={listId}
                         role="listbox"
@@ -874,14 +883,6 @@ function Report() {
             </div>
         );
     }
-    function radio(label: string, checked: boolean, action: () => void) {
-        return (
-            <label className="choice" key={label}>
-                <input type="radio" name={q.id} checked={checked} onChange={action} />
-                {label}
-            </label>
-        );
-    }
     return (
         <form
             onSubmit={(e) => {
@@ -907,32 +908,38 @@ function Report() {
                     if (q.id === 'access' || q.maxSelections) {
                         const selected = Array.isArray(value) ? value : [];
                         return (
-                            <label className="choice" key={label}>
-                                <input
-                                    type="checkbox"
-                                    checked={selected.includes(label)}
-                                    disabled={
-                                        q.maxSelections !== undefined &&
-                                        selected.length >= q.maxSelections &&
-                                        !selected.includes(label)
-                                    }
-                                    onChange={(e) =>
-                                        update(
-                                            q.id,
-                                            e.target.checked
-                                                ? [...selected, label]
-                                                : selected.filter((item) => item !== label),
-                                        )
-                                    }
-                                />
-                                {label}
-                            </label>
+                            <ChoiceRow
+                                key={label}
+                                label={label}
+                                type="checkbox"
+                                checked={selected.includes(label)}
+                                disabled={
+                                    q.maxSelections !== undefined &&
+                                    selected.length >= q.maxSelections &&
+                                    !selected.includes(label)
+                                }
+                                onChange={(e) =>
+                                    update(
+                                        q.id,
+                                        e.target.checked
+                                            ? [...selected, label]
+                                            : selected.filter((item) => item !== label),
+                                    )
+                                }
+                            />
                         );
                     }
                     const reason = q.id === 'reason';
                     const labels: Record<string, string> | undefined = q.choiceLabels;
-                    return radio(labels?.[label] ?? label, (reason ? value[0] : value) === label, () =>
-                        update(q.id, reason ? [label] : label),
+                    return (
+                        <ChoiceRow
+                            key={label}
+                            label={labels?.[label] ?? label}
+                            type="radio"
+                            name={q.id}
+                            checked={(reason ? value[0] : value) === label}
+                            onChange={() => update(q.id, reason ? [label] : label)}
+                        />
                     );
                 })}
                 {q.id === 'company' && value === 'Another company' && (
@@ -971,12 +978,19 @@ function Report() {
                         {[
                             ['same', 'Same as my country of residence (' + display('residence') + ')'],
                             ['different', 'Another country or territory'],
-                        ].map(([mode, label]) =>
-                            radio(label, locationMode === mode, () => {
-                                setLocationMode(mode);
-                                update(q.id, mode === 'same' ? answers.residence : '');
-                            }),
-                        )}
+                        ].map(([mode, label]) => (
+                            <ChoiceRow
+                                key={mode}
+                                label={label}
+                                type="radio"
+                                name={q.id}
+                                checked={locationMode === mode}
+                                onChange={() => {
+                                    setLocationMode(mode);
+                                    update(q.id, mode === 'same' ? answers.residence : '');
+                                }}
+                            />
+                        ))}
                     </>
                 )}
                 {(q.kind === 'country' ||
