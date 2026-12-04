@@ -11,6 +11,7 @@
 }
 
 @theme {
+    --radius-control: 0.5rem;
     --font-sans: Geist, 'Helvetica Neue', sans-serif;
     --color-paper: light-dark(#fcfcfb, #101112);
     --color-ink: light-dark(#141516, #f4f4f1);
@@ -106,8 +107,12 @@
     .intro {
         @apply mx-auto mt-6 max-w-[38rem] text-lg leading-relaxed text-pretty text-muted sm:text-xl;
     }
+    .report-link,
+    .primary {
+        @apply rounded-control bg-primary py-3 font-semibold text-on-primary hover:bg-hover;
+    }
     .report-link {
-        @apply mt-7 inline-flex min-h-12 items-center gap-4 rounded-lg bg-primary px-5 py-3 font-semibold text-on-primary hover:bg-hover;
+        @apply mt-7 inline-flex min-h-12 items-center gap-4 px-5;
     }
     .report-link::after {
         content: '';

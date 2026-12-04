@@ -31,7 +31,7 @@
     }
 
     .choice {
-        @apply my-2 flex min-h-13 cursor-pointer items-center gap-3 rounded-lg border border-line bg-paper px-4 py-3 hover:border-field-line hover:bg-wash has-checked:border-primary has-checked:bg-wash;
+        @apply my-2 flex min-h-13 cursor-pointer items-center gap-3 rounded-control border border-line bg-paper px-4 py-3 hover:border-field-line hover:bg-wash has-checked:border-primary has-checked:bg-wash;
     }
     .choice input {
         @apply size-4.5 shrink-0;
@@ -48,13 +48,13 @@
     }
     .primary,
     .back {
-        @apply rounded-lg border border-primary px-4 py-3 font-semibold;
+        @apply border border-primary px-4;
     }
     .primary {
-        @apply flex-1 bg-primary text-on-primary hover:bg-hover;
+        @apply flex-1;
     }
     .back {
-        @apply bg-paper text-primary;
+        @apply rounded-control bg-paper py-3 font-semibold text-primary;
     }
 
     .report-review h1 {

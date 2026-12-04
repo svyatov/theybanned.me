@@ -95,6 +95,8 @@ For a findings table with one row of column labels, use the template macro `{{ c
 
 The entire answer row selects its radio button or checkbox. The progress bar spans the question column. A filled button advances or submits the form. Back returns to the previous question and Edit opens a reviewed answer.
 
+Use `<a class="report-link" href="/reports/new">Report anonymously</a>` to open the questionnaire and `<button className="primary">Continue</button>` to advance it. Both use the shared primary colors, hover state, semibold label, and vertical padding. The link supplies its arrow and the button fills the available space. Use `rounded-control` (0.5rem) for these actions, Back, and selectable answer rows.
+
 Use `InputField` for a questionnaire answer entered in a single native input, for example `<InputField label="Company name" maxLength={120} />`. It associates the visible label with the control. Pass the input type, value, validation attributes, and change handler as native input props.
 
 The `focus-ring` utility draws a 3px primary outline with a 3px offset. Native controls receive it on `:focus-visible`. Composite controls can apply it to their visible wrapper or indicator when the input has focus.
