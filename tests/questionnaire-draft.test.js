@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 // Run against the local development server with agent-browser on PATH.
 test('reloading a current draft restores its question, answer, and edit mode', () => {
     const session = 'draft-test-' + crypto.randomUUID();
-    function browser(...args: string[]) {
+    function browser(...args) {
         return execFileSync('agent-browser', ['--session', session, ...args], { encoding: 'utf8' }).trim();
     }
 
